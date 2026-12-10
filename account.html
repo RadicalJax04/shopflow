@@ -13,7 +13,8 @@
 <link rel="icon" type="image/svg+xml" href="assets/brand-mark.svg">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/account.css">
-<script src="assets/static-preview.js"></script>
+<script src="assets/sb-client.js"></script>
+<script src="assets/pages-api.js"></script>
 <script src="assets/site.js" defer></script>
 <script src="assets/account.js" defer></script>
 </head>
@@ -55,6 +56,8 @@
   <section class="sec" style="padding-top:0" aria-label="Account">
     <div class="wrap">
 
+      <p class="acct-for" id="acct-msg" role="status" hidden></p>
+
       <p class="acct-for" id="acct-for" hidden>Sign in or create an account to open <b id="acct-for-item"></b>. You'll be taken straight back to it.</p>
 
       <!-- 1. not signed in: create an account, or sign in -->
@@ -62,8 +65,8 @@
         <form class="acct-form paper" id="signup" novalidate>
           <h2>Create your account</h2>
           <label>Email<input type="email" name="email" autocomplete="email" required></label>
-          <label>Password <span class="hint">At least 8 characters.</span><input type="password" name="password" autocomplete="new-password" minlength="8" required></label>
-          <label>Type your password again<input type="password" name="confirm" autocomplete="new-password" minlength="8" required></label>
+          <label>Password <span class="hint">At least 10 characters, with letters and numbers.</span><input type="password" name="password" autocomplete="new-password" minlength="10" required></label>
+          <label>Type your password again<input type="password" name="confirm" autocomplete="new-password" minlength="10" required></label>
           <button class="btn" type="submit">Create account <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
           <p class="note" role="alert"></p>
         </form>
@@ -78,38 +81,43 @@
         </form>
       </div>
 
-      <!-- 2. confirm the email with the six-digit code -->
+      <!-- 2. confirm the email: Supabase emails a link -->
       <form class="acct-form paper acct-one" id="v-code" novalidate hidden>
         <h2>Check your email</h2>
-        <p>We sent a six-digit code to <b data-email></b>. Type it here to finish creating your account. The code works for 15 minutes.</p>
-        <label>Six-digit code<input class="code" type="text" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required></label>
-        <button class="btn" type="submit">Confirm email <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <p>We sent a link to <b data-email></b>. Check your email and click the link to confirm your address. That finishes creating your account and signs you in. The link works for one hour.</p>
+        <p>Open the link in this browser. If it opens somewhere else, your address is still confirmed: come back here and sign in.</p>
         <p class="note" role="alert"></p>
-        <p><button class="linkish" type="button" data-resend="verify">Send a new code</button> · <button class="linkish" type="button" data-back>Use a different email</button></p>
-        <p class="proto" data-proto>Prototype: no email service is connected yet, so the code was not really emailed. <a href="outbox.html" target="_blank" rel="noopener">Open the test outbox</a> to read it.</p>
+        <p><button class="linkish" type="button" data-resend="verify">Send the link again</button> · <button class="linkish" type="button" data-back>Use a different email</button></p>
+        <p class="proto" data-proto>Prototype: emails come from Supabase's test mail service. It only delivers to addresses on the Shopflow team, a few emails an hour.</p>
       </form>
 
       <!-- 3. forgot password: ask for the email -->
       <form class="acct-form paper acct-one" id="v-forgot" novalidate hidden>
         <h2>Forgot your password?</h2>
-        <p>Type the email you signed up with. We'll send a six-digit code you can use to choose a new password.</p>
+        <p>Type the email you signed up with. We'll send a link you can use to choose a new password.</p>
         <label>Email<input type="email" name="email" autocomplete="email" required></label>
-        <button class="btn" type="submit">Send the code <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <button class="btn" type="submit">Send the link <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         <p class="note" role="alert"></p>
         <p><button class="linkish" type="button" data-back>Back to sign in</button></p>
       </form>
 
-      <!-- 4. forgot password: the code and the new password -->
+      <!-- 4a. forgot password: the link is on its way -->
+      <form class="acct-form paper acct-one" id="v-sent" novalidate hidden>
+        <h2>Check your email</h2>
+        <p>If <b data-email></b> has an account, a link to choose a new password is on its way. Open it in this browser. The link works for one hour, and your password stays the same until you choose a new one.</p>
+        <p class="note" role="alert"></p>
+        <p><button class="linkish" type="button" data-resend="reset">Send the link again</button> · <button class="linkish" type="button" data-back>Back to sign in</button></p>
+        <p class="proto" data-proto>Prototype: emails come from Supabase's test mail service. It only delivers to addresses on the Shopflow team, a few emails an hour.</p>
+      </form>
+
+      <!-- 4b. after the reset link: choose the new password -->
       <form class="acct-form paper acct-one" id="v-reset" novalidate hidden>
         <h2>Choose a new password</h2>
-        <p>If <b data-email></b> has an account, a six-digit code is on its way. Type it here with your new password. The code works for 15 minutes.</p>
-        <label>Six-digit code<input class="code" type="text" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required></label>
-        <label>New password <span class="hint">At least 8 characters.</span><input type="password" name="password" autocomplete="new-password" minlength="8" required></label>
-        <label>Type your new password again<input type="password" name="confirm" autocomplete="new-password" minlength="8" required></label>
+        <p>You opened the reset link for <b data-me></b>. Type your new password twice.</p>
+        <label>New password <span class="hint">At least 10 characters, with letters and numbers.</span><input type="password" name="password" autocomplete="new-password" minlength="10" required></label>
+        <label>Type your new password again<input type="password" name="confirm" autocomplete="new-password" minlength="10" required></label>
         <button class="btn" type="submit">Save new password <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         <p class="note" role="alert"></p>
-        <p><button class="linkish" type="button" data-resend="reset">Send a new code</button> · <button class="linkish" type="button" data-back>Back to sign in</button></p>
-        <p class="proto" data-proto>Prototype: no email service is connected yet, so the code was not really emailed. <a href="outbox.html" target="_blank" rel="noopener">Open the test outbox</a> to read it.</p>
       </form>
 
       <!-- 5. signed in -->

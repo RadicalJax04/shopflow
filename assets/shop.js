@@ -38,6 +38,8 @@
       if (!me.email) { location.href = 'account.html?next=' + encodeURIComponent('resources.html#courses') + '&for=' + encodeURIComponent(b.dataset.title); return; }
       if (b.dataset.has) { if (id === 'all') location.href = 'account.html'; else location.href = c.url; return; }
       dlg.dataset.product = id;
+      /* one id per checkout: if Purchase is pressed twice, the server records it once */
+      dlg.dataset.ref = Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(16)), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
       dlg.querySelector('[data-item]').textContent = b.dataset.title;
       dlg.querySelector('[data-price]').textContent = b.dataset.price;
       var n = dlg.querySelector('.note'); n.className = 'note'; n.textContent = '';
@@ -50,7 +52,7 @@
   if (dlg) dlg.querySelector('form').addEventListener('submit', function (e) {
     e.preventDefault();
     var n = dlg.querySelector('.note'), id = dlg.dataset.product;
-    api('/api/purchase', { product: id }).then(function (r) {
+    api('/api/purchase', { product: id, ref: dlg.dataset.ref }).then(function (r) {
       if (!r.ok) { n.className = 'note err'; n.textContent = r.data.error || 'That did not work.'; return; }
       me = r.data; paint();
       n.className = 'note live'; n.textContent = 'Done. Your shop now has this. Prototype: no payment was taken.';
