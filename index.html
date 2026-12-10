@@ -50,9 +50,39 @@
 
         <figure class="video paper" data-in style="--i:3">
           <div class="video-in">
-            <video controls autoplay muted playsinline preload="auto" poster="assets/media/shopflow-qms-poster.jpg" aria-label="ShopFlow custom QMS software, in 45 seconds" style="width:100%;height:100%;object-fit:cover;display:block;background:#05080D">
+            <video id="ad-video" controls autoplay muted playsinline preload="auto" poster="assets/media/shopflow-qms-poster.jpg" aria-label="ShopFlow custom QMS software, in 45 seconds" style="width:100%;height:100%;object-fit:cover;display:block;background:#05080D">
               <source src="assets/media/shopflow-qms.mp4" type="video/mp4">
             </video>
+            <button id="ad-sound" type="button" class="ad-sound" aria-label="Turn sound on" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <span>Tap for sound</span>
+            </button>
+            <style>
+              .ad-sound{position:absolute;top:.9rem;right:.9rem;z-index:4;display:inline-flex;align-items:center;gap:.5rem;padding:.5rem .8rem .5rem .65rem;border:1px solid rgba(92,200,255,.65);border-radius:999px;background:rgba(10,16,25,.78);color:#EEF2F8;font:600 .72rem/1 var(--f-mono,monospace);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:opacity .35s ease,transform .35s ease,border-color .2s ease;animation:adSoundGlow 2.4s ease-in-out 1.2s 3}
+              .ad-sound[hidden]{display:none}
+              .ad-sound svg{width:1.05rem;height:1.05rem;color:#5CC8FF}
+              .ad-sound:hover,.ad-sound:focus-visible{border-color:#5CC8FF;transform:translateY(-1px)}
+              .ad-sound.is-gone{opacity:0;transform:translateY(-4px);pointer-events:none}
+              @keyframes adSoundGlow{0%,100%{box-shadow:0 0 0 0 rgba(92,200,255,0)}50%{box-shadow:0 0 0 6px rgba(92,200,255,.18)}}
+              @media (prefers-reduced-motion:reduce){.ad-sound{animation:none}}
+            </style>
+            <script>
+              (function () {
+                var v = document.getElementById('ad-video'), b = document.getElementById('ad-sound');
+                if (!v || !b) return;
+                function hide() { b.classList.add('is-gone'); setTimeout(function () { b.hidden = true; }, 400); }
+                function show() { if (v.muted) b.hidden = false; }
+                v.muted = true;
+                var p = v.play(); if (p && p.catch) p.catch(function () {});   // browsers allow muted autoplay
+                v.addEventListener('playing', show);
+                b.addEventListener('click', function () {
+                  v.muted = false; v.volume = 1;
+                  if (v.ended || v.currentTime > v.duration - 0.5) v.currentTime = 0;   // start over so they hear it from the top
+                  v.play(); hide();
+                });
+                v.addEventListener('volumechange', function () { if (!v.muted) hide(); });
+              })();
+            </script>
           </div>
         </figure>
 
