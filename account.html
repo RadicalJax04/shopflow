@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your account | Shopflow</title>
+<meta name="description" content="Create a Shopflow account or sign in to reach your courses, the downloads and your software.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#151E2C">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Frank+Ruhl+Libre:wght@500&family=Inter:wght@400..800&family=JetBrains+Mono:wght@500..700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/account.css">
+<script src="assets/static-preview.js"></script>
+<script src="assets/site.js" defer></script>
+<script src="assets/account.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="head">
+  <div class="wrap head-in">
+    <a class="brand" href="index.html" aria-label="Shopflow, home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1.5" y="1.5" width="29" height="29" fill="none" stroke="#5CC8FF" stroke-width="2.5"/><path d="M7 21.5l6.5-6.5 4.5 4.5L25 12" fill="none" stroke="#EEF2F8" stroke-width="3.2"/></svg>
+      <span>Shop<b>flow</b></span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false">Menu</button>
+    <nav class="nav" aria-label="Main"><ul>
+      <li><a href="custom-qms.html">Custom QMS</a></li>
+      <li><a href="index.html#how">How it's built</a></li>
+      <li><a href="resources.html">Courses and resources</a></li>
+      <li><a href="resources.html#software">Software</a></li>
+    </ul></nav>
+    <a class="btn small" href="custom-qms.html#book">Book your free discovery call</a>
+    <span class="progress" aria-hidden="true"></span>
+  </div>
+</header>
+
+<canvas id="flow" aria-hidden="true"></canvas>
+<main id="main" tabindex="-1">
+
+  <section class="phead hero" aria-labelledby="ph">
+    <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="wrap">
+      <div class="col" style="display:flex;flex-direction:column;gap:1.2rem;max-width:60rem">
+        <p class="crumbs" data-in style="--i:0"><a href="index.html">Home</a> / Account</p>
+        <p class="eyebrow" data-in style="--i:1">Your Shopflow account</p>
+        <h1 id="ph" data-in style="--i:2">One account for your courses, the downloads and your software.</h1>
+        <p class="lead" data-in style="--i:3" id="acct-lead">Create an account with your email and a password. The free course and downloads open right away.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0" aria-label="Account">
+    <div class="wrap">
+
+      <p class="acct-for" id="acct-for" hidden>Sign in or create an account to open <b id="acct-for-item"></b>. You'll be taken straight back to it.</p>
+
+      <!-- 1. not signed in: create an account, or sign in -->
+      <div class="acct-grid" id="v-out" hidden>
+        <form class="acct-form paper" id="signup" novalidate>
+          <h2>Create your account</h2>
+          <label>Email<input type="email" name="email" autocomplete="email" required></label>
+          <label>Password <span class="hint">At least 8 characters.</span><input type="password" name="password" autocomplete="new-password" minlength="8" required></label>
+          <label>Type your password again<input type="password" name="confirm" autocomplete="new-password" minlength="8" required></label>
+          <button class="btn" type="submit">Create account <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <p class="note" role="alert"></p>
+        </form>
+
+        <form class="acct-form paper" id="login" novalidate>
+          <h2>Sign in</h2>
+          <label>Email<input type="email" name="email" autocomplete="email" required></label>
+          <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+          <button class="btn ghost" type="submit">Sign in <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <p class="note" role="alert"></p>
+          <p><button class="linkish" type="button" id="to-forgot">Forgot your password?</button></p>
+        </form>
+      </div>
+
+      <!-- 2. confirm the email with the six-digit code -->
+      <form class="acct-form paper acct-one" id="v-code" novalidate hidden>
+        <h2>Check your email</h2>
+        <p>We sent a six-digit code to <b data-email></b>. Type it here to finish creating your account. The code works for 15 minutes.</p>
+        <label>Six-digit code<input class="code" type="text" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required></label>
+        <button class="btn" type="submit">Confirm email <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <p class="note" role="alert"></p>
+        <p><button class="linkish" type="button" data-resend="verify">Send a new code</button> · <button class="linkish" type="button" data-back>Use a different email</button></p>
+        <p class="proto" data-proto>Prototype: no email service is connected yet, so the code was not really emailed. <a href="outbox.html" target="_blank" rel="noopener">Open the test outbox</a> to read it.</p>
+      </form>
+
+      <!-- 3. forgot password: ask for the email -->
+      <form class="acct-form paper acct-one" id="v-forgot" novalidate hidden>
+        <h2>Forgot your password?</h2>
+        <p>Type the email you signed up with. We'll send a six-digit code you can use to choose a new password.</p>
+        <label>Email<input type="email" name="email" autocomplete="email" required></label>
+        <button class="btn" type="submit">Send the code <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <p class="note" role="alert"></p>
+        <p><button class="linkish" type="button" data-back>Back to sign in</button></p>
+      </form>
+
+      <!-- 4. forgot password: the code and the new password -->
+      <form class="acct-form paper acct-one" id="v-reset" novalidate hidden>
+        <h2>Choose a new password</h2>
+        <p>If <b data-email></b> has an account, a six-digit code is on its way. Type it here with your new password. The code works for 15 minutes.</p>
+        <label>Six-digit code<input class="code" type="text" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required></label>
+        <label>New password <span class="hint">At least 8 characters.</span><input type="password" name="password" autocomplete="new-password" minlength="8" required></label>
+        <label>Type your new password again<input type="password" name="confirm" autocomplete="new-password" minlength="8" required></label>
+        <button class="btn" type="submit">Save new password <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <p class="note" role="alert"></p>
+        <p><button class="linkish" type="button" data-resend="reset">Send a new code</button> · <button class="linkish" type="button" data-back>Back to sign in</button></p>
+        <p class="proto" data-proto>Prototype: no email service is connected yet, so the code was not really emailed. <a href="outbox.html" target="_blank" rel="noopener">Open the test outbox</a> to read it.</p>
+      </form>
+
+      <!-- 5. signed in -->
+      <div id="v-in" hidden>
+        <div class="acct-in paper">
+          <p class="eyebrow">Signed in</p>
+          <h2>You're signed in as <span data-me></span>.</h2>
+          <p class="muted" id="via-note" hidden></p>
+          <h3>Your courses</h3>
+          <ul class="calm" id="my-courses"></ul>
+          <div class="row"><a class="more" href="resources.html#free">Free downloads</a><a class="more" href="resources.html#software">Software</a><button class="btn ghost small" type="button" id="logout">Sign out</button></div>
+        </div>
+
+        <div class="acct-in paper" id="shop-box" hidden style="margin-top:2.2rem">
+          <p class="eyebrow">Your shop</p>
+          <h2>Add your people. Up to <span id="shop-max">5</span>, at no extra cost.</h2>
+          <p class="muted">One purchase covers your whole shop. Add the email of each person who should have the courses. They create their own account with that email and open the same courses you bought. You can take someone off the list at any time.</p>
+          <ul class="calm" id="shop-members"></ul>
+          <form class="shop-add" id="shop-add" novalidate>
+            <label>Email of the person to add<input type="email" name="email" autocomplete="off" required></label>
+            <button class="btn small" type="submit">Add this person</button>
+          </form>
+          <p class="note" role="alert" id="shop-note"></p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1.5" y="1.5" width="29" height="29" fill="none" stroke="#5CC8FF" stroke-width="2.5"/><path d="M7 21.5l6.5-6.5 4.5 4.5L25 12" fill="none" stroke="#EEF2F8" stroke-width="3.2"/></svg><span>Shop<b>flow</b></span></a>
+      <p class="slogan serif">Safeguards today keep the auditors away.</p>
+    </div>
+    <div><h4>Custom QMS</h4><ul><li><a href="custom-qms.html">What it is</a></li><li><a href="index.html#how">How it's built</a></li><li><a href="custom-qms.html#faq">Questions</a></li><li><a href="custom-qms.html#book">Book your free discovery call</a></li></ul></div>
+    <div><h4>Resources</h4><ul><li><a href="resources.html#course">ISO 13485 Basics</a></li><li><a href="resources.html#courses">Paid courses</a></li><li><a href="resources.html#free">Free downloads</a></li><li><a href="resources.html#software">Software</a></li></ul></div>
+  </div>
+  <div class="wrap legal"><span>Shopflow · safeguard and automation software for Class II device shops</span><span>Prototype v1.6 · local preview only</span></div>
+</footer>
+</body>
+</html>

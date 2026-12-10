@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shopflow | Custom QMS software for Class II device shops</title>
+<meta name="description" content="Shopflow builds QMS software around the procedures your shop already runs. Free safeguard resources and licensed tools too.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#151E2C">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Frank+Ruhl+Libre:wght@500&family=Inter:wght@400..800&family=JetBrains+Mono:wght@500..700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/account.css">
+<script src="assets/static-preview.js"></script>
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="head">
+  <div class="wrap head-in">
+    <a class="brand" href="index.html" aria-label="Shopflow, home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1.5" y="1.5" width="29" height="29" fill="none" stroke="#5CC8FF" stroke-width="2.5"/><path d="M7 21.5l6.5-6.5 4.5 4.5L25 12" fill="none" stroke="#EEF2F8" stroke-width="3.2"/></svg>
+      <span>Shop<b>flow</b></span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false">Menu</button>
+    <nav class="nav" aria-label="Main"><ul>
+      <li><a href="custom-qms.html">Custom QMS</a></li>
+      <li><a href="#how">How it's built</a></li>
+      <li><a href="resources.html">Courses and resources</a></li>
+      <li><a href="resources.html#software">Software</a></li>
+    </ul></nav>
+    <a class="btn small" href="custom-qms.html#book">Book your free discovery call</a>
+    <span class="progress" aria-hidden="true"></span>
+  </div>
+</header>
+
+<canvas id="flow" aria-hidden="true"></canvas>
+<main id="main" tabindex="-1">
+
+  <!-- TOP: the QMS explainer video dominates the left; the free resources sit on the right -->
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="wrap hero-in">
+      <div class="hero-main">
+        <p class="eyebrow" data-in style="--i:0">Custom QMS software for Class II device shops</p>
+        <h1 id="hero-h" data-in style="--i:1">Your QMS, built into software <span class="hi">made for your shop alone.</span></h1>
+        <p class="lead hide-short" data-in style="--i:2">See why the big off-the-shelf systems cost tens of thousands of dollars and still don't fit how you work.</p>
+
+        <figure class="video paper" data-in style="--i:3">
+          <div class="video-in">
+            <div class="v-scene" aria-hidden="true">
+              <div class="v-left"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="v-right"><i></i></div>
+            </div>
+            <span class="v-tag">Placeholder · video not made yet</span>
+            <span class="v-time">approx. 1:30</span>
+            <button class="play" type="button" aria-label="Play the QMS explainer video (placeholder, no video yet)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></button>
+            <figcaption class="v-cap">
+              <p><b>The custom QMS explainer goes here.</b>It will show the daily pain of off-the-shelf quality software, what shops pay for it, and the one thing it can't give them: a system shaped around their own procedures.</p>
+            </figcaption>
+            <span class="v-bar" aria-hidden="true"></span>
+          </div>
+        </figure>
+
+        <div class="hero-acts" data-in style="--i:4">
+          <a class="btn" href="custom-qms.html">Learn more <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <p>Every custom QMS starts with a conversation, so there's no checkout here. You get a quote built for your shop.</p>
+        </div>
+      </div>
+
+      <aside class="hero-side" aria-labelledby="side-h">
+        <p class="eyebrow" data-in style="--i:2">Also from Shopflow</p>
+        <h2 id="side-h" data-in style="--i:3">Safeguards you can pick up today.</h2>
+        <p class="lead" data-in style="--i:4">Free training and downloads for your team, plus small software tools that each do one job well.</p>
+        <ul class="calm" data-in style="--i:5">
+          <li><div><b>ISO 13485 Basics</b><span>A free course for everyone in the shop. <a class="more" href="resources.html#course">Start free</a></span></div></li>
+          <li><div><b>Free downloads</b><span>Checklists and starter forms your team can use this week. <a class="more" href="resources.html#free">See downloads</a></span></div></li>
+          <li><div><b>Software</b><span>Small tools that each do one job. First up: CertMinder, free machine certification reminders. <a class="more" href="resources.html#software">See software</a></span></div></li>
+        </ul>
+        <a class="btn ghost wide" href="resources.html" data-in style="--i:6" >View Free Safeguard Resources <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SCROLL-AND-SHOW: how a custom QMS gets built. Scroll position picks the step. -->
+  <section class="sec" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">How your QMS gets built</p>
+        <h2 id="how-h">From one phone call to software that runs your shop's own procedures.</h2>
+        <p class="lead">Keep scrolling. Each step shows what happens next.</p>
+      </div>
+
+      <div class="show">
+        <ol class="steps">
+          <span class="rail" aria-hidden="true"></span>
+
+          <li class="step on">
+            <span class="n">1</span>
+            <span class="k">The call</span>
+            <h3>We call.</h3>
+            <p>A free discovery call. You walk us through how your shop runs today: what gets written down, who signs it and where it's kept.</p>
+            <ul><li>No slides. We listen and take notes.</li><li>No software to sign up for.</li></ul>
+          </li>
+
+          <li class="step">
+            <span class="n">2</span>
+            <span class="k">Your procedures</span>
+            <h3>You show us how you already work.</h3>
+            <p>Your procedures, your forms, your logs. We read all of it before a line of code gets written, because the software has to follow them.</p>
+          </li>
+
+          <li class="step">
+            <span class="n">3</span>
+            <span class="k">Your build list</span>
+            <h3>You say what you want. It gets built.</h3>
+            <p>Exactly what you want, done how you want. Your form layouts, your wording, your sign-off rules.</p>
+            <ul><li>Nothing you didn't ask for.</li></ul>
+          </li>
+
+          <li class="step">
+            <span class="n">4</span>
+            <span class="k">The software</span>
+            <h3>It runs your procedure, step by step.</h3>
+            <p>Each record moves through the same steps your procedure already describes. Required fields stay required. Sign-offs happen in order.</p>
+          </li>
+
+          <li class="step">
+            <span class="n">5</span>
+            <span class="k">Your records</span>
+            <h3>Records land in the logs you already keep.</h3>
+            <p>It writes into your own SharePoint lists. Your system stays where it is. Nothing gets migrated and nothing gets replaced.</p>
+          </li>
+
+          <li class="step">
+            <span class="n">6</span>
+            <span class="k">The result</span>
+            <h3>You end up with software no other shop has.</h3>
+            <p>Professional QMS software, tailored to your needs, for a fraction of the price of the big platforms.</p>
+            <p><a class="btn" href="custom-qms.html#book">Book your free discovery call <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+          </li>
+        </ol>
+
+        <div class="stage paper" aria-hidden="true">
+          <div class="stage-in">
+            <div class="stage-bar"><i></i><i></i><i></i><span class="t">your-shop.qms</span><span class="stage-pips"><b class="on"></b><b></b><b></b><b></b><b></b><b></b></span><span class="s">Step 01 / 06</span></div>
+            <div class="scenes">
+
+              <!-- 1: the call -->
+              <div class="scene on">
+                <span class="cap a" style="--i:0">Discovery call · free · about 30 minutes</span>
+                <div class="ui call a" style="--i:1">
+                  <span class="who">YOU</span>
+                  <span class="wave"><i style="--k:1"></i><i style="--k:4"></i><i style="--k:2"></i><i style="--k:7"></i><i style="--k:3"></i><i style="--k:9"></i><i style="--k:5"></i><i style="--k:2"></i><i style="--k:8"></i><i style="--k:4"></i><i style="--k:6"></i><i style="--k:1"></i><i style="--k:7"></i><i style="--k:3"></i><i style="--k:9"></i><i style="--k:5"></i><i style="--k:2"></i><i style="--k:6"></i></span>
+                  <span class="who us">US</span>
+                </div>
+                <div class="ui q a" style="--i:2">What happens today when a part comes out wrong?</div>
+                <div class="ui q a" style="--i:3">Where do your logs live, and who keeps them up?</div>
+                <div class="ui q a hide-s" style="--i:4">What does your auditor ask to see first?</div>
+              </div>
+
+              <!-- 2: their documents -->
+              <div class="scene">
+                <span class="cap a" style="--i:0">Reading your documents</span>
+                <div class="docs">
+                  <div class="doc d1 a" style="--i:1">SOP-014<small>Nonconforming product</small></div>
+                  <div class="doc d3 a" style="--i:2">CAL-LOG<small>Calibration log.xlsx</small></div>
+                  <div class="doc d2 a" style="--i:3">FRM-022<small>NCR form, rev C</small></div>
+                  <span class="scan"></span>
+                </div>
+                <div class="chips">
+                  <span class="chip ok a" style="--i:5">Your procedures</span>
+                  <span class="chip ok a" style="--i:6">Your forms</span>
+                  <span class="chip ok a" style="--i:7">Your logs</span>
+                </div>
+              </div>
+
+              <!-- 3: the build list -->
+              <div class="scene">
+                <span class="cap a" style="--i:0">Your build list</span>
+                <div>
+                  <div class="tick a" style="--i:1">NCR screen matches FRM-022, field for field</div>
+                  <div class="tick a" style="--i:2">Two signatures before a record can close</div>
+                  <div class="tick a" style="--i:3">Calibration due dates on the home screen</div>
+                  <div class="tick a hide-s" style="--i:4">Your part numbers and your wording everywhere</div>
+                </div>
+                <div class="no a" style="--i:6">Not on the list: anything you didn't ask for</div>
+              </div>
+
+              <!-- 4: the software -->
+              <div class="scene">
+                <span class="cap a" style="--i:0">The software, following SOP-014</span>
+                <div class="app a" style="--i:1">
+                  <div class="app-nav"><b>Your Shop QMS</b><span class="on">Nonconformance</span><span>Corrective action</span><span>Calibration</span><span>Training</span><span>Documents</span></div>
+                  <div class="app-main">
+                    <div class="app-top"><b>NCR-0142</b><span class="chip acc">Follows SOP-014 §4.3</span></div>
+                    <div>
+                      <div class="stepper"><i class="f"></i><i class="f"></i><i class="c"></i><i></i><i></i></div>
+                      <div class="stepper-l" style="margin-top:.4rem"><span>Report</span><span>Contain</span><span>Disposition</span><span>Verify</span><span>Close</span></div>
+                    </div>
+                    <div class="fields">
+                      <div class="field a" style="--i:3"><small>Part number</small>PN 44-1207 rev B</div>
+                      <div class="field a" style="--i:4"><small>Quantity affected</small>6 of 120</div>
+                      <div class="field full a hide-s" style="--i:5"><small>Disposition</small>Rework per WI-031, re-inspect 100%</div>
+                    </div>
+                    <div class="sign a" style="--i:6"><span class="chip ok">Quality sign-off</span><span class="fakebtn">Sign and continue</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 5: writes to SharePoint -->
+              <div class="scene">
+                <span class="cap a" style="--i:0">Written into your own SharePoint</span>
+                <div class="pipe a" style="--i:1"><span class="chip acc">NCR-0142 · closed</span><span class="line"></span></div>
+                <div class="sp a" style="--i:2">
+                  <div class="sp-h">SharePoint list · NCR Log</div>
+                  <div class="sp-r h"><span>Record</span><span>Part</span><span>Disposition</span><span>Status</span></div>
+                  <div class="sp-r new"><span>NCR-0142</span><span>PN 44-1207 rev B</span><span>Rework</span><span>Closed</span></div>
+                  <div class="sp-r"><span>NCR-0141</span><span>PN 18-0330 rev A</span><span>Use as is</span><span>Closed</span></div>
+                  <div class="sp-r"><span>NCR-0140</span><span>PN 44-1207 rev B</span><span>Scrap</span><span>Closed</span></div>
+                  <div class="sp-r hide-s"><span>NCR-0139</span><span>PN 72-5514 rev D</span><span>Rework</span><span>Closed</span></div>
+                </div>
+                <div class="chips" style="justify-content:flex-start"><span class="chip ok a" style="--i:8">Same list your team already opens</span></div>
+              </div>
+
+              <!-- 6: yours -->
+              <div class="scene">
+                <div class="dash-top a" style="--i:0"><b>Your Shop QMS</b><span class="chip acc">Built for one shop: yours</span></div>
+                <div class="tiles">
+                  <div class="tile a" style="--i:1"><b>3</b><span>open NCRs</span></div>
+                  <div class="tile a" style="--i:2"><b>2</b><span>calibrations due</span></div>
+                  <div class="tile a" style="--i:3"><b>4</b><span>trainings due</span></div>
+                </div>
+                <div class="vs">
+                  <div class="a" style="--i:5"><small>The big platforms</small>One build, sold to every customer.</div>
+                  <div class="hot a" style="--i:6"><small>Shopflow</small>One build, made for you.</div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CUSTOM: the same software for everyone vs one built for you -->
+  <section class="sec band" aria-labelledby="why-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Why custom</p>
+        <h2 id="why-h">The big platforms sell the same software to every customer. Yours gets built once, for you.</h2>
+      </div>
+      <div class="compare">
+        <div class="cmp" data-rv>
+          <h3 class="muted">Off-the-shelf QMS platforms</h3>
+          <div class="clones" aria-hidden="true"><i data-c="Client A"></i><i data-c="Client B"></i><i data-c="Client C"></i><i data-c="Client D"></i><i data-c="You"></i></div>
+          <ul class="xlist">
+            <li>One product, identical for every customer</li>
+            <li>Your procedures bend to fit the software</li>
+            <li>Modules you never open are still on the bill</li>
+            <li>Priced in the tens of thousands of dollars</li>
+          </ul>
+        </div>
+        <div class="cmp" data-rv style="--i:2">
+          <h3>A Shopflow custom QMS</h3>
+          <div class="one" aria-hidden="true"><i></i><div><span>your forms</span><span>your wording</span><span>your sign-offs</span><span>your SharePoint</span></div></div>
+          <ul class="ylist">
+            <li>Built from your own procedures and forms</li>
+            <li>The software bends to fit your shop</li>
+            <li>Only the parts you asked for</li>
+            <li>Quoted for your shop after one free call</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FREE RESOURCES: the rotating stack, after the scroll-and-show -->
+  <section class="sec" aria-labelledby="res-h">
+    <div class="wrap split free-split">
+      <div class="hero-side free-copy" data-rv>
+        <p class="eyebrow">Free safeguard resources</p>
+        <h2 id="res-h">Not ready for a call? Start with something free.</h2>
+        <p class="lead">Training and tools your shop can use today.</p>
+
+        <a class="btn ghost wide" href="resources.html">View Free Safeguard Resources <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <p class="slogan serif">Safeguards today keep the auditors away.</p>
+      </div>
+      <div class="free-deck" data-rv style="--i:2"><div class="deck">
+          <a class="card" href="resources.html#course" data-pos="0">
+            <span class="tag">Free course</span>
+            <h3>ISO 13485 Basics</h3>
+            <p>Short plain-language lessons on what the standard asks of everyone in the shop.</p>
+            <span class="viz bars" aria-hidden="true"><i class="f" style="height:35%"></i><i class="f" style="height:50%"></i><i class="f" style="height:42%"></i><i class="f" style="height:65%"></i><i class="f" style="height:58%"></i><i class="f" style="height:80%"></i><i style="height:70%"></i><i style="height:88%"></i><i style="height:76%"></i><i style="height:92%"></i><i style="height:84%"></i><i style="height:100%"></i></span>
+          </a>
+          <a class="card" href="resources.html#free" data-pos="1">
+            <span class="tag">Free download</span>
+            <h3>Audit-Day Readiness Checklist</h3>
+            <p>What to have on the table before the auditor walks in.</p>
+            <span class="viz rows" aria-hidden="true"><i class="f"></i><i class="f"></i><i></i></span>
+          </a>
+          <a class="card" href="resources.html#software" data-pos="2">
+            <span class="tag">Free software</span>
+            <h3>CertMinder</h3>
+            <p>Machine certification and calibration reminders, sent before a due date slips.</p>
+            <span class="viz due" aria-hidden="true">CMM-02 · calibration due in 14 days</span>
+          </a>
+          <a class="card" href="resources.html#free" data-pos="3">
+            <span class="tag">Free download</span>
+            <h3>Nonconformance Report Starter</h3>
+            <p>A clean NCR form your team can start filling in this week.</p>
+            <span class="viz rows" aria-hidden="true"><i class="f"></i><i></i><i></i></span>
+          </a>
+        </div>
+        <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+
+        </div>
+    </div>
+  </section>
+
+  <!-- CLOSING CALL TO ACTION -->
+  <section class="band" aria-labelledby="cta-h">
+    <div class="wrap cta" data-rv>
+      <p class="eyebrow">The first step is a conversation</p>
+      <h2 id="cta-h">Tell us how your shop runs. We'll show you what we'd build.</h2>
+      <p class="lead">The call is free. You'll get a quote made for your shop, with no price list and no sales deck.</p>
+      <a class="btn" href="custom-qms.html#book">Book your free discovery call <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1.5" y="1.5" width="29" height="29" fill="none" stroke="#5CC8FF" stroke-width="2.5"/><path d="M7 21.5l6.5-6.5 4.5 4.5L25 12" fill="none" stroke="#EEF2F8" stroke-width="3.2"/></svg><span>Shop<b>flow</b></span></a>
+      <p class="slogan serif">Safeguards today keep the auditors away.</p>
+    </div>
+    <div><h4>Custom QMS</h4><ul><li><a href="custom-qms.html">What it is</a></li><li><a href="index.html#how">How it's built</a></li><li><a href="custom-qms.html#faq">Questions</a></li><li><a href="custom-qms.html#book">Book your free discovery call</a></li></ul></div>
+    <div><h4>Resources</h4><ul><li><a href="resources.html#course">ISO 13485 Basics</a></li><li><a href="resources.html#courses">Paid courses</a></li><li><a href="resources.html#free">Free downloads</a></li><li><a href="resources.html#software">Software</a></li></ul></div>
+  </div>
+  <div class="wrap legal"><span>Shopflow · safeguard and automation software for Class II device shops</span><span>Prototype v1.6 · local preview only</span></div>
+</footer>
+</body>
+</html>
