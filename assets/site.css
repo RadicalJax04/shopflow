@@ -546,3 +546,12 @@ body::after{display:none}
 .has-pointer .cursor-glow{opacity:1}
 .rings{translate:calc(var(--mx,0) * -1.6rem) calc(var(--my,0) * -1.2rem)}
 .has-pointer .video.paper,.has-pointer .stage.paper{box-shadow:calc(var(--off) - var(--mx,0) * .5rem) calc(var(--off) - var(--my,0) * .5rem) 0 var(--plate)}
+
+/* ShopFlow logo (Navy preset, chosen 10 Dec 2026) */
+.brand{--c:.69;gap:.7rem;font:800 1.5rem/1 var(--f-head);font-stretch:100%;letter-spacing:-.015em;color:var(--ink)}
+.brand svg.brand-mark{width:2.3rem;height:2.3rem;flex:none}
+.brand .wm{white-space:nowrap;line-height:1}
+.brand .wm svg{display:inline;overflow:visible}
+.brand .wm svg.S{width:calc(var(--c)*.8571em);height:calc(var(--c)*1.1429em);vertical-align:calc(var(--c)*-.1429em);margin-right:.015em}
+.brand .wm svg.F{width:calc(var(--c)*.6429em);height:calc(var(--c)*1.3214em);vertical-align:calc(var(--c)*-.3214em);margin:0 -.005em 0 .03em}
+.brand .wm-low{color:#5CC8FF}
