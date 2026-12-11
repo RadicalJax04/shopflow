@@ -124,10 +124,11 @@ figcaption{color:var(--muted);font-size:.86rem;margin-top:.4rem}
 <div class="wrap"><table>
 <thead><tr><th>Your computer</th><th>Download</th></tr></thead>
 <tbody>
-<tr><td data-label="Your computer">Windows</td><td data-label="Download"><code>CertMinder-1.0.0-windows.zip</code></td></tr>
+<tr><td data-label="Your computer">Windows 10 or 11</td><td data-label="Download"><code>CertMinder-1.0.0-Setup.exe</code></td></tr>
 <tr><td data-label="Your computer">Mac with Apple silicon (Apple menu, About This Mac, says "Apple M1", "M2" and so on)</td><td data-label="Download"><code>CertMinder-1.0.0-mac-apple-silicon.zip</code></td></tr>
 <tr><td data-label="Your computer">Mac with Intel (About This Mac says "Intel")</td><td data-label="Download"><code>CertMinder-1.0.0-mac-intel.zip</code></td></tr>
-<tr><td data-label="Your computer">Linux (64-bit Intel or AMD)</td><td data-label="Download"><code>CertMinder-1.0.0-linux.tar.gz</code></td></tr>
+<tr><td data-label="Your computer">Linux: Ubuntu, Linux Mint, Debian and similar (64-bit Intel or AMD)</td><td data-label="Download"><code>certminder_1.0.0_amd64.deb</code></td></tr>
+<tr><td data-label="Your computer">Other 64-bit Linux, or no administrator password</td><td data-label="Download"><code>CertMinder-1.0.0-linux.tar.gz</code></td></tr>
 </tbody></table></div>
 <p style="margin-top:.75rem"><code>SHA256SUMS.txt</code> lists a fingerprint for each download, so whoever looks after your computers can check the file arrived whole. You can skip it.</p>
 </div>
@@ -135,40 +136,40 @@ figcaption{color:var(--muted);font-size:.86rem;margin-top:.4rem}
 <div class="panel" id="windows">
 <h2><span class="os">Windows</span>3. Install on Windows</h2>
 <ol class="steps">
-<li>Find <code>CertMinder-1.0.0-windows.zip</code> in your Downloads folder. Right-click it and choose <span class="ui">Extract All</span>, then <span class="ui">Extract</span>.</li>
-<li>Open the folder that appears and double-click <span class="ui">Install CertMinder</span>.</li>
+<li>Double-click <code>CertMinder-1.0.0-Setup.exe</code> in your Downloads folder (or click it in the browser's downloads list).</li>
 <li>Windows may show a blue box, <strong>"Windows protected your PC"</strong>. This is because the installer is not yet signed with a certificate from Microsoft. Click <span class="ui">More info</span>, then <span class="ui">Run anyway</span>.</li>
-<li>A black window opens and shows what it is doing. It copies CertMinder to <code>%LOCALAPPDATA%\Programs\CertMinder</code>, adds a <strong>CertMinder</strong> shortcut on the desktop and in the Start menu, and sets CertMinder to start by itself (hidden, no window) whenever you sign in to Windows.</li>
-<li>Windows then asks once, with an administrator prompt, <strong>"Do you want to allow this app to make changes to your device?"</strong> Click <span class="ui">Yes</span>. This lets phones on your private shop network reach CertMinder (it opens port 8560 on private networks only). If you click No, CertMinder still works on this computer, but phones cannot connect. Run <span class="ui">Install CertMinder</span> again to be asked again.</li>
-<li>If the window says <strong>"this computer's network is set to Public"</strong>, phones cannot connect yet. Open Settings, Network and internet, click your Wi-Fi or Ethernet network, and choose <span class="ui">Private network</span>.</li>
-<li>CertMinder starts, the window lists its addresses (for this computer, for other computers and for phones), and your browser opens <code>http://127.0.0.1:8560/office/</code>, where set-up begins. Go on to <a href="#first">The first start</a>. You can close the black window.</li>
+<li>The <strong>Install CertMinder</strong> window opens. Click <span class="ui">Install</span>. No administrator password is needed: CertMinder installs for you, in <code>%LOCALAPPDATA%\Programs\CertMinder</code>. It adds a <strong>CertMinder</strong> icon on the desktop and in the Start menu, and sets CertMinder to start by itself (hidden, no window) whenever you sign in to Windows.</li>
+<li>Windows then asks once, with an administrator prompt, <strong>"Do you want to allow this app to make changes to your device?"</strong> Click <span class="ui">Yes</span>. This lets phones on your private shop network reach CertMinder (it opens port 8560 on private networks only). If you click No, CertMinder still works on this computer, but phones cannot connect. Run the Setup again to be asked again.</li>
+<li>CertMinder starts. The last page says <strong>CertMinder is installed</strong>. If it also says <strong>"this computer's network is set to Public"</strong>, phones cannot connect yet: open Settings, Network and internet, click your Wi-Fi or Ethernet network, and choose <span class="ui">Private network</span>.</li>
+<li>Leave <span class="ui">Open CertMinder now</span> ticked and click <span class="ui">Finish</span>. Your browser opens <code>http://127.0.0.1:8560/office/</code>, where set-up begins. Go on to <a href="#first">The first start</a>.</li>
 </ol>
-<p>From now on, the <strong>CertMinder</strong> shortcut opens the office page. If CertMinder is not running, the shortcut starts it first.</p>
+<p>From now on, the <strong>CertMinder</strong> icon opens the office page. If CertMinder is not running, the icon starts it first. The addresses for phones and other computers are in the office, under <strong>Connect phones</strong>.</p>
 </div>
 
 <div class="panel" id="mac">
 <h2><span class="os">Mac</span>4. Install on a Mac</h2>
 <ol class="steps">
-<li>Check which Mac you have: Apple menu, <span class="ui">About This Mac</span>. "Apple M..." means Apple silicon. "Intel" means Intel. Download the matching zip (see <a href="#download">which file</a>).</li>
-<li>Double-click the zip in Downloads to unzip it.</li>
-<li>Drag <strong>CertMinder</strong> into the <strong>Applications</strong> folder. Open it from Applications, not from Downloads.</li>
-<li><strong>The first time only:</strong> CertMinder is not yet notarised by Apple, so a normal double-click is refused. Instead, right-click (or Control-click) <strong>CertMinder</strong> in Applications, choose <span class="ui">Open</span>, then click <span class="ui">Open</span> again in the box that appears. After this, it opens normally.</li>
+<li>Check which Mac you have: Apple menu, <span class="ui">About This Mac</span>. "Apple M..." means Apple silicon. "Intel" means Intel. Download the matching zip (see <a href="#download">which file</a>). Safari unzips it by itself. With another browser, double-click the zip in Downloads.</li>
+<li>Double-click <strong>CertMinder</strong> in the folder that appears in Downloads.</li>
+<li><strong>The first time only:</strong> CertMinder is not yet notarised by Apple, so macOS refuses to open it and says Apple could not check it. Click <span class="ui">Done</span> (not Move to Bin). Then open <span class="ui">System Settings</span>, <span class="ui">Privacy &amp; Security</span>, scroll down to the line that says CertMinder was blocked, click <span class="ui">Open Anyway</span>, type your Mac password, and click <span class="ui">Open Anyway</span> once more. (On macOS 13 and 14 you can instead right-click CertMinder, choose <span class="ui">Open</span>, then <span class="ui">Open</span> again.) This is needed once only.</li>
+<li>CertMinder puts itself into the <strong>Applications</strong> folder (or, if your Mac account may not change Applications, into the Applications folder in your home folder), starts, adds itself to start when you log in, and opens the office page in your browser. If macOS says CertMinder added an item that can run in the background, that is this start at login. Leave it allowed.</li>
 <li>If macOS asks <strong>"Do you want the application to accept incoming network connections?"</strong>, click <span class="ui">Allow</span>. That is what lets phones connect.</li>
-<li>CertMinder starts, opens the office page in your browser, and adds itself to start when you log in. If macOS says CertMinder added an item that can run in the background, that is this start at login. Leave it allowed.</li>
-<li>Set-up begins in the browser. Go on to <a href="#first">The first start</a>.</li>
+<li>Set-up begins in the browser. Go on to <a href="#first">The first start</a>. You can delete the downloaded folder now.</li>
 </ol>
 <p>From now on, open <strong>CertMinder</strong> from Applications (or the Dock) to bring up the office page.</p>
 </div>
 
 <div class="panel" id="linux">
 <h2><span class="os">Linux</span>5. Install on Linux</h2>
+<p><strong>Ubuntu, Linux Mint, Debian and similar:</strong></p>
 <ol class="steps">
-<li>Extract <code>CertMinder-1.0.0-linux.tar.gz</code> (right-click, Extract Here, or <code>tar xzf CertMinder-1.0.0-linux.tar.gz</code>).</li>
-<li>Open a terminal in the extracted folder and run <code>./install.sh</code>. Do not use sudo: CertMinder installs for your own user.</li>
-<li>It copies CertMinder to <code>~/.local/share/certminder-app</code>, adds a service that starts it when you log in, adds a <strong>CertMinder</strong> menu entry, starts it, prints its addresses and opens the office page in your browser.</li>
+<li>Double-click <code>certminder_1.0.0_amd64.deb</code> in your Downloads folder. The software installer opens (Software Install, App Center, or Package Installer on Linux Mint).</li>
+<li>Click <span class="ui">Install</span> (or <span class="ui">Install Package</span>) and type your password. CertMinder goes into <code>/opt/certminder</code> with a <strong>CertMinder</strong> entry in the applications menu. (If double-clicking opens an archive viewer instead, right-click the file, choose Open With, and pick the software installer.)</li>
+<li>Open <strong>CertMinder</strong> from the applications menu. This first open sets CertMinder to start by itself when you log in, starts it and opens the office page in your browser.</li>
 <li>If the computer has a firewall turned on (for example ufw), allow port 8560 from the shop network so phones can connect.</li>
 <li>Set-up begins in the browser. Go on to <a href="#first">The first start</a>.</li>
 </ol>
+<p><strong>Other Linux, or without an administrator password:</strong> extract <code>CertMinder-1.0.0-linux.tar.gz</code> (right-click, Extract Here), open the extracted folder and double-click <strong>Install CertMinder</strong>. If the file manager asks, choose Run, or Launch Anyway, or Mark as Trusted (on Ubuntu, right-click it first and choose Allow Launching). No password is needed. A window shows the progress, and you press Enter to close it at the end. (In a terminal, <code>./install.sh</code> in that folder does the same.) It copies CertMinder to <code>~/.local/share/certminder-app</code>, adds a service that starts it when you log in and a <strong>CertMinder</strong> menu entry, starts it and opens the office page.</p>
 </div>
 
 <div class="panel" id="first">
@@ -228,7 +229,7 @@ figcaption{color:var(--muted);font-size:.86rem;margin-top:.4rem}
 
 <div class="panel" id="update">
 <h2>10. Updating</h2>
-<p>Download the new version and install it the same way, over the old one (on Windows, run <span class="ui">Install CertMinder</span> from the new download. On a Mac, drag the new CertMinder into Applications and replace the old one. On Linux, run the new <code>./install.sh</code>).</p>
+<p>Download the new version and install it the same way, over the old one. On Windows, run the new <code>Setup.exe</code>: it stops the running CertMinder first. On a Mac, double-click the new CertMinder in Downloads: it replaces the one in Applications and restarts. On Linux, double-click the new <code>.deb</code> and click Install (or Upgrade), then open CertMinder from the menu once. With the tar.gz, run the new <code>./install.sh</code>.</p>
 <p>Your data is kept. Before the new version opens your database for the first time, CertMinder makes a copy of it in the backups folder, named <code>certminder-before-update-...</code>, which is never deleted. Labels, people and settings stay as they were. A database that was last opened by a <em>newer</em> version is never opened by an older one: CertMinder says so and changes nothing.</p>
 <p>After an update, read what changed and repeat the checks your validation calls for (see "When to check again" in the <a href="validation-pack.html">validation pack</a>).</p>
 </div>
@@ -237,9 +238,9 @@ figcaption{color:var(--muted);font-size:.86rem;margin-top:.4rem}
 <h2>11. Uninstalling</h2>
 <p>Uninstalling removes the program only. <strong>The data folder and the records folder are kept</strong>, so the records are never lost by uninstalling. Installing CertMinder again later picks the data up as it was.</p>
 <ul>
-<li><span class="os">Windows</span>Start menu, CertMinder, <span class="ui">Uninstall CertMinder</span>. It stops CertMinder and removes the program, the shortcuts, the start at sign-in and the firewall rule (it asks with an administrator prompt: click Yes).</li>
-<li><span class="os">Mac</span>Double-click <b>Uninstall CertMinder</b>. It is in the folder you downloaded, next to CertMinder. If you no longer have that folder, right-click CertMinder in Applications, choose Show Package Contents, then open Contents and Resources. The first time, right-click it, choose Open, then Open again. It stops CertMinder, removes the app and stops it starting at login. Your data and records folders are kept.</li>
-<li><span class="os">Linux</span>Run <code>~/.local/share/certminder-app/uninstall.sh</code>. It removes the program, the service and the menu entry.</li>
+<li><span class="os">Windows</span>Settings, Apps, Installed apps (or Apps and features), <strong>CertMinder</strong>, <span class="ui">Uninstall</span>. Or Start menu, CertMinder, <span class="ui">Uninstall CertMinder</span>. It stops CertMinder and removes the program, the shortcuts, the start at sign-in and the firewall rule (it asks with an administrator prompt: click Yes).</li>
+<li><span class="os">Mac</span>Double-click <b>Uninstall CertMinder</b>. It is in the folder you downloaded, next to CertMinder. If you no longer have that folder, right-click CertMinder in Applications, choose Show Package Contents, then open Contents and Resources. If macOS refuses to open it, allow it under System Settings, Privacy &amp; Security, <span class="ui">Open Anyway</span>, as when installing. It stops CertMinder, removes the app and stops it starting at login. Your data and records folders are kept.</li>
+<li><span class="os">Linux</span>Installed from the <code>.deb</code>: remove CertMinder in the software manager (or <code>sudo apt remove certminder</code>). It stops CertMinder and removes the program and the menu entry. Installed with <code>install.sh</code>: run <code>~/.local/share/certminder-app/uninstall.sh</code>. It removes the program, the service and the menu entry.</li>
 </ul>
 <p>To remove the records as well, delete the data folder and the records folder yourself, after you have made sure your quality system no longer needs them.</p>
 </div>
@@ -251,7 +252,7 @@ figcaption{color:var(--muted);font-size:.86rem;margin-top:.4rem}
 <tbody>
 <tr><td data-label="What">The database (<code>certminder.db</code>), certificate files (<code>files</code>), backups (<code>backups</code>) and the log (<code>certminder.log</code>)</td><td data-label="Windows"><code>%LOCALAPPDATA%\CertMinder\data</code></td><td data-label="Mac"><code>~/Library/Application Support/CertMinder/data</code></td><td data-label="Linux"><code>~/.local/share/certminder/data</code></td></tr>
 <tr><td data-label="What">The records folder (spreadsheets, forms, certificate copies)</td><td data-label="Windows"><code>Documents\CertMinder Records (your shop name)</code></td><td data-label="Mac"><code>Documents/CertMinder Records (your shop name)</code></td><td data-label="Linux"><code>~/Documents/CertMinder Records (your shop name)</code></td></tr>
-<tr><td data-label="What">The program itself</td><td data-label="Windows"><code>%LOCALAPPDATA%\Programs\CertMinder</code></td><td data-label="Mac">Applications, CertMinder</td><td data-label="Linux"><code>~/.local/share/certminder-app</code></td></tr>
+<tr><td data-label="What">The program itself</td><td data-label="Windows"><code>%LOCALAPPDATA%\Programs\CertMinder</code></td><td data-label="Mac">Applications, CertMinder</td><td data-label="Linux"><code>/opt/certminder</code> (from the .deb) or <code>~/.local/share/certminder-app</code> (from install.sh)</td></tr>
 </tbody></table></div>
 <p style="margin-top:.75rem">The records folder is wherever you chose at set-up, if you chose another one. The exact folders for your computer are always shown in the office under <strong>Backups and export</strong>, with Copy buttons. To open <code>%LOCALAPPDATA%</code> on Windows, paste it into the address bar of File Explorer. On a Mac, <code>~/Library</code> is hidden: in Finder choose Go, Go to Folder and paste the path.</p>
 </div>
@@ -264,7 +265,7 @@ figcaption{color:var(--muted);font-size:.86rem;margin-top:.4rem}
 <li><strong>Is the CertMinder computer on, awake and signed in?</strong> Open the CertMinder shortcut on it. If the office page opens there, CertMinder is running.</li>
 <li><strong>Is the address right?</strong> Compare the address the phone opened with the one on <strong>Connect phones</strong>. It must include <code>:8560</code>. If Connect phones shows a red box "Phones cannot reach CertMinder yet", CertMinder was started by hand for this computer only: restart the computer, or open it from the CertMinder shortcut.</li>
 <li><strong>Has the computer's address changed?</strong> Home and Connect phones say so when the address on the labels no longer matches this computer. Click <span class="ui">Update it to...</span>, reprint the labels, and ask for a fixed address on the router.</li>
-<li><strong>Is the firewall letting it in?</strong> On Windows, the network must be set to Private (Settings, Network and internet, your network, Private network), and the CertMinder rule must exist: run Install CertMinder again and click Yes at the administrator prompt. On a Mac, System Settings, Network, Firewall, Options: CertMinder (or "node") must be set to allow incoming connections. Some antivirus programs have their own firewall: allow CertMinder there, or port 8560 on the local network.</li>
+<li><strong>Is the firewall letting it in?</strong> On Windows, the network must be set to Private (Settings, Network and internet, your network, Private network), and the CertMinder rule must exist: run the CertMinder Setup again and click Yes at the administrator prompt. On a Mac, System Settings, Network, Firewall, Options: CertMinder (or "node") must be set to allow incoming connections. Some antivirus programs have their own firewall: allow CertMinder there, or port 8560 on the local network.</li>
 <li><strong>Does the router keep Wi-Fi devices apart?</strong> Some routers have "client isolation" or "AP isolation" turned on. Ask whoever looks after the Wi-Fi to turn it off for the shop network, or connect the CertMinder computer and phones to the same network.</li>
 </ol>
 <div class="note">Never open port 8560 to the internet on the router. CertMinder is meant for the shop network only.</div>
