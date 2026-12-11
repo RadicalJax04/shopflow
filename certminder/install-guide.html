@@ -238,7 +238,7 @@ figcaption{color:var(--muted);font-size:.86rem;margin-top:.4rem}
 <p>Uninstalling removes the program only. <strong>The data folder and the records folder are kept</strong>, so the records are never lost by uninstalling. Installing CertMinder again later picks the data up as it was.</p>
 <ul>
 <li><span class="os">Windows</span>Start menu, CertMinder, <span class="ui">Uninstall CertMinder</span>. It stops CertMinder and removes the program, the shortcuts, the start at sign-in and the firewall rule (it asks with an administrator prompt: click Yes).</li>
-<li><span class="os">Mac</span>Drag CertMinder from Applications to the Trash. Then, in Finder, choose Go, Go to Folder, type <code>~/Library/LaunchAgents</code> and drag <code>com.shopflow.certminder.plist</code> to the Trash too. That file is what started CertMinder at login. Restart the Mac.</li>
+<li><span class="os">Mac</span>Double-click <b>Uninstall CertMinder</b>. It is in the folder you downloaded, next to CertMinder. If you no longer have that folder, right-click CertMinder in Applications, choose Show Package Contents, then open Contents and Resources. The first time, right-click it, choose Open, then Open again. It stops CertMinder, removes the app and stops it starting at login. Your data and records folders are kept.</li>
 <li><span class="os">Linux</span>Run <code>~/.local/share/certminder-app/uninstall.sh</code>. It removes the program, the service and the menu entry.</li>
 </ul>
 <p>To remove the records as well, delete the data folder and the records folder yourself, after you have made sure your quality system no longer needs them.</p>
