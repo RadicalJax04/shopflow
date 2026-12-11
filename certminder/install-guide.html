@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installing CertMinder</title>
+<style>
+:root{color-scheme:dark;--ground:#111927;--bg:#151E2C;--panel:#1F2B3F;--line:rgba(255,255,255,.11);--line-2:rgba(255,255,255,.22);--ink:#EEF2F8;--ink-2:#C6CFDD;--muted:#98A6BB;--acc:#5CC8FF;--ok:#5ED9B7;--warn:#FFC46B;--stop:#FF8A7A;--r:.4rem;
+  --f-head:"Archivo","Segoe UI",system-ui,sans-serif;--f-body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 1.02rem/1.65 var(--f-body)}
+main{max-width:52rem;margin:0 auto;padding:2.5rem 1rem 4rem}
+h1,h2,h3{font-family:var(--f-head);font-weight:650;letter-spacing:-.015em;line-height:1.2;margin:0}
+h1{font-size:2rem}
+h2{font-size:1.35rem;margin-bottom:.75rem}
+h3{font-size:1.08rem;margin:1.25rem 0 .5rem}
+p{margin:0 0 .75rem}
+ul,ol{margin:0 0 .75rem;padding-left:1.4rem}
+li+li{margin-top:.4rem}
+a{color:var(--acc)}
+.eyebrow{font:600 .72rem/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-bottom:.6rem}
+.lead{color:var(--ink-2);font-size:1.1rem;max-width:62ch}
+.meta{display:flex;flex-wrap:wrap;gap:.3rem 1.5rem;color:var(--muted);font-size:.9rem;margin-top:1rem}
+.meta b{color:var(--ink)}
+.guides{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.25rem}
+.guides a{display:inline-block;padding:.35rem .8rem;border:1px solid var(--line-2);border-radius:999px;text-decoration:none;font-size:.9rem}
+.guides a[aria-current]{background:var(--acc);color:#0B1320;border-color:var(--acc);font-weight:600}
+.panel{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:calc(var(--r)*2);padding:1.25rem 1.35rem;margin-top:1.5rem}
+.panel::before{content:"";position:absolute;left:-1px;top:-1px;width:1.6rem;height:1.6rem;border-top:2px solid var(--acc);border-left:2px solid var(--acc);border-top-left-radius:calc(var(--r)*2)}
+.note{border:1px solid rgba(255,196,107,.45);border-left:4px solid var(--warn);background:rgba(255,196,107,.1);border-radius:var(--r);padding:.8rem 1rem;margin:.75rem 0}
+.good{border:1px solid rgba(94,217,183,.4);border-left:4px solid var(--ok);background:rgba(94,217,183,.08);border-radius:var(--r);padding:.8rem 1rem;margin:.75rem 0}
+.steps{counter-reset:s;list-style:none;padding-left:0}
+.steps>li{counter-increment:s;position:relative;padding-left:2.4rem;min-height:1.8rem}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--bg);border:1px solid var(--line-2);color:var(--acc);font:700 .85rem/1.65rem var(--f-mono);text-align:center}
+.ui{font-weight:650;color:var(--ink);background:var(--bg);border:1px solid var(--line-2);border-radius:.3rem;padding:0 .35rem;white-space:nowrap}
+code,.mono{font-family:var(--f-mono);font-size:.9em}
+code{background:var(--bg);border:1px solid var(--line);border-radius:.25rem;padding:.05rem .35rem;overflow-wrap:anywhere}
+.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{text-align:left;vertical-align:top;padding:.55rem .7rem;border-bottom:1px solid var(--line)}
+thead th{font:600 .7rem/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+figure{margin:1rem 0 1.25rem}
+figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line-2);border-radius:var(--r)}
+figcaption{color:var(--muted);font-size:.86rem;margin-top:.4rem}
+.toc{columns:2;column-gap:2rem;padding-left:1.2rem}
+.os{display:inline-block;font:600 .7rem/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ground);background:var(--acc);border-radius:.25rem;padding:.25rem .45rem;margin-right:.5rem;vertical-align:.15rem}
+@media (max-width:640px){
+  h1{font-size:1.6rem}
+  .toc{columns:1}
+  .wrap table,.wrap tbody,.wrap tr,.wrap td{display:block;width:100%}
+  .wrap thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+  .wrap tr{border:1px solid var(--line);border-radius:var(--r);margin-bottom:.6rem;padding:.3rem 0}
+  .wrap td{border:0;padding:.3rem .8rem}
+  .wrap td[data-label]::before{content:attr(data-label);display:block;font:600 .66rem/1.6 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}}
+@media print{
+  :root{color-scheme:light;--ground:#fff;--panel:#fff;--bg:#f3f3f3;--ink:#000;--ink-2:#222;--muted:#444;--line:#bbb;--line-2:#777;--acc:#000}
+  @page{margin:16mm}
+  html{background:#fff}
+  body{font-size:10.5pt}
+  main{padding:0;max-width:none}
+  .guides{display:none}
+  .panel{border-color:#999;padding:.8rem 1rem;break-inside:auto}
+  .panel::before{display:none}
+  .note,.good{background:#fff;border-color:#666}
+  .os{background:#000;color:#fff}
+  .steps>li::before{background:#fff;color:#000;border-color:#000}
+  figure{break-inside:avoid}
+  figure img{max-height:110mm;width:auto}
+  a{color:#000;text-decoration:none}
+  h2,h3{break-after:avoid}
+}
+</style>
+</head>
+<body>
+<main>
+
+<p class="eyebrow">CertMinder 1.0.0 · install guide</p>
+<h1>Installing CertMinder</h1>
+<p class="lead">How to put CertMinder on the shop's computer, connect the phones and print the labels. No technical help is needed. Set aside about an hour, most of it for adding your gauges.</p>
+<div class="meta"><span>For <b>CertMinder 1.0.0</b></span><span>Written <b>10 Dec 2026</b></span><span>By <b>Shopflow</b></span></div>
+<nav class="guides" aria-label="CertMinder guides">
+<a href="install-guide.html" aria-current="page">Install guide</a>
+<a href="quick-start.html">Quick start for the quality manager</a>
+<a href="floor-card.html">Floor card</a>
+<a href="validation-pack.html">Validation pack</a>
+</nav>
+
+<div class="panel">
+<h2>Contents</h2>
+<ol class="toc">
+<li><a href="#computer">Choosing the computer</a></li>
+<li><a href="#download">Which file to download</a></li>
+<li><a href="#windows">Install on Windows</a></li>
+<li><a href="#mac">Install on a Mac</a></li>
+<li><a href="#linux">Install on Linux</a></li>
+<li><a href="#first">The first start</a></li>
+<li><a href="#phones">Connecting the phones</a></li>
+<li><a href="#labels">Printing the QR labels</a></li>
+<li><a href="#daily">Every day after that</a></li>
+<li><a href="#update">Updating</a></li>
+<li><a href="#uninstall">Uninstalling</a></li>
+<li><a href="#where">Where your data and records are</a></li>
+<li><a href="#phone-help">If a phone cannot connect</a></li>
+<li><a href="#other-help">Other problems</a></li>
+</ol>
+</div>
+
+<div class="panel" id="computer">
+<h2>1. Choosing the computer</h2>
+<p>CertMinder runs on one computer in the shop. Phones and other computers on the shop network open it in a browser. Nothing goes over the internet, so the computer you pick is where your records live.</p>
+<ul>
+<li><strong>One computer that stays on during shop hours.</strong> When it is off or asleep, phones cannot scan labels. A desktop in the office or the QC room is ideal.</li>
+<li><strong>On the shop network.</strong> It must be on the same network as the shop Wi-Fi the phones use. A network cable to the router is best.</li>
+<li><strong>Not a laptop that leaves the building.</strong> When it goes home, the floor loses CertMinder. If a laptop is all you have, leave it plugged in at the shop.</li>
+<li><strong>Signed in.</strong> CertMinder starts by itself when someone signs in to the computer. Keep it signed in during shop hours. Locking the screen is fine. Signing out or shutting down stops it.</li>
+<li><strong>Not going to sleep.</strong> Set the computer so it does not sleep while plugged in. On Windows: Settings, System, Power, then set sleep "when plugged in" to Never. On a Mac: System Settings, Energy (or Battery, Options), then turn on "Prevent automatic sleeping when the display is off". The screen may still turn off.</li>
+<li><strong>Clock right.</strong> Due dates and the times in every record come from this computer's clock. Check the date, time and time zone.</li>
+<li><strong>Windows 10 or 11, a Mac (Apple silicon or Intel), or 64-bit Linux.</strong> Nothing else needs to be installed. Everything CertMinder needs is in the download.</li>
+</ul>
+</div>
+
+<div class="panel" id="download">
+<h2>2. Which file to download</h2>
+<div class="wrap"><table>
+<thead><tr><th>Your computer</th><th>Download</th></tr></thead>
+<tbody>
+<tr><td data-label="Your computer">Windows</td><td data-label="Download"><code>CertMinder-1.0.0-windows.zip</code></td></tr>
+<tr><td data-label="Your computer">Mac with Apple silicon (Apple menu, About This Mac, says "Apple M1", "M2" and so on)</td><td data-label="Download"><code>CertMinder-1.0.0-mac-apple-silicon.zip</code></td></tr>
+<tr><td data-label="Your computer">Mac with Intel (About This Mac says "Intel")</td><td data-label="Download"><code>CertMinder-1.0.0-mac-intel.zip</code></td></tr>
+<tr><td data-label="Your computer">Linux (64-bit Intel or AMD)</td><td data-label="Download"><code>CertMinder-1.0.0-linux.tar.gz</code></td></tr>
+</tbody></table></div>
+<p style="margin-top:.75rem"><code>SHA256SUMS.txt</code> lists a fingerprint for each download, so whoever looks after your computers can check the file arrived whole. You can skip it.</p>
+</div>
+
+<div class="panel" id="windows">
+<h2><span class="os">Windows</span>3. Install on Windows</h2>
+<ol class="steps">
+<li>Find <code>CertMinder-1.0.0-windows.zip</code> in your Downloads folder. Right-click it and choose <span class="ui">Extract All</span>, then <span class="ui">Extract</span>.</li>
+<li>Open the folder that appears and double-click <span class="ui">Install CertMinder</span>.</li>
+<li>Windows may show a blue box, <strong>"Windows protected your PC"</strong>. This is because the installer is not yet signed with a certificate from Microsoft. Click <span class="ui">More info</span>, then <span class="ui">Run anyway</span>.</li>
+<li>A black window opens and shows what it is doing. It copies CertMinder to <code>%LOCALAPPDATA%\Programs\CertMinder</code>, adds a <strong>CertMinder</strong> shortcut on the desktop and in the Start menu, and sets CertMinder to start by itself (hidden, no window) whenever you sign in to Windows.</li>
+<li>Windows then asks once, with an administrator prompt, <strong>"Do you want to allow this app to make changes to your device?"</strong> Click <span class="ui">Yes</span>. This lets phones on your private shop network reach CertMinder (it opens port 8560 on private networks only). If you click No, CertMinder still works on this computer, but phones cannot connect. Run <span class="ui">Install CertMinder</span> again to be asked again.</li>
+<li>If the window says <strong>"this computer's network is set to Public"</strong>, phones cannot connect yet. Open Settings, Network and internet, click your Wi-Fi or Ethernet network, and choose <span class="ui">Private network</span>.</li>
+<li>CertMinder starts, the window lists its addresses (for this computer, for other computers and for phones), and your browser opens <code>http://127.0.0.1:8560/office/</code>, where set-up begins. Go on to <a href="#first">The first start</a>. You can close the black window.</li>
+</ol>
+<p>From now on, the <strong>CertMinder</strong> shortcut opens the office page. If CertMinder is not running, the shortcut starts it first.</p>
+</div>
+
+<div class="panel" id="mac">
+<h2><span class="os">Mac</span>4. Install on a Mac</h2>
+<ol class="steps">
+<li>Check which Mac you have: Apple menu, <span class="ui">About This Mac</span>. "Apple M..." means Apple silicon. "Intel" means Intel. Download the matching zip (see <a href="#download">which file</a>).</li>
+<li>Double-click the zip in Downloads to unzip it.</li>
+<li>Drag <strong>CertMinder</strong> into the <strong>Applications</strong> folder. Open it from Applications, not from Downloads.</li>
+<li><strong>The first time only:</strong> CertMinder is not yet notarised by Apple, so a normal double-click is refused. Instead, right-click (or Control-click) <strong>CertMinder</strong> in Applications, choose <span class="ui">Open</span>, then click <span class="ui">Open</span> again in the box that appears. After this, it opens normally.</li>
+<li>If macOS asks <strong>"Do you want the application to accept incoming network connections?"</strong>, click <span class="ui">Allow</span>. That is what lets phones connect.</li>
+<li>CertMinder starts, opens the office page in your browser, and adds itself to start when you log in. If macOS says CertMinder added an item that can run in the background, that is this start at login. Leave it allowed.</li>
+<li>Set-up begins in the browser. Go on to <a href="#first">The first start</a>.</li>
+</ol>
+<p>From now on, open <strong>CertMinder</strong> from Applications (or the Dock) to bring up the office page.</p>
+</div>
+
+<div class="panel" id="linux">
+<h2><span class="os">Linux</span>5. Install on Linux</h2>
+<ol class="steps">
+<li>Extract <code>CertMinder-1.0.0-linux.tar.gz</code> (right-click, Extract Here, or <code>tar xzf CertMinder-1.0.0-linux.tar.gz</code>).</li>
+<li>Open a terminal in the extracted folder and run <code>./install.sh</code>. Do not use sudo: CertMinder installs for your own user.</li>
+<li>It copies CertMinder to <code>~/.local/share/certminder-app</code>, adds a service that starts it when you log in, adds a <strong>CertMinder</strong> menu entry, starts it, prints its addresses and opens the office page in your browser.</li>
+<li>If the computer has a firewall turned on (for example ufw), allow port 8560 from the shop network so phones can connect.</li>
+<li>Set-up begins in the browser. Go on to <a href="#first">The first start</a>.</li>
+</ol>
+</div>
+
+<div class="panel" id="first">
+<h2>6. The first start</h2>
+<p>The first time, the office page shows <strong>Set up CertMinder</strong>. Set-up only works on the CertMinder computer itself, so nobody can do it from a phone or another computer.</p>
+<ol class="steps">
+<li>Type the <strong>Shop name</strong> (it is printed on the labels, the register and the weekly summary), <strong>Your name</strong> and <strong>Choose a PIN</strong> (4 to 8 digits). You are the first quality manager. You will type this PIN to sign in and to confirm reserved acts, such as reviewing a certificate.</li>
+<li>Click <span class="ui">Set up and sign in</span>.</li>
+</ol>
+<figure><img src="img/setup.png" alt="The Set up CertMinder page with Shop name, Your name and Choose a PIN, and the Set up and sign in button" width="480" height="660"><figcaption>The first screen. Everyone else is added afterwards.</figcaption></figure>
+<h3>"Where your records are kept"</h3>
+<p>The next screen shows the two places CertMinder keeps your records. Read it once and note both places.</p>
+<ul>
+<li><strong>The app's own database.</strong> The app needs it to run. It is copied every day into a backups folder next to it, and the newest 14 copies are kept.</li>
+<li><strong>The records folder.</strong> Live spreadsheets that open in Excel, updated the moment anything is recorded, plus a filled-in form for every reviewed calibration and closed look-back, and a copy of every certificate. It is in your Documents folder, named <strong>CertMinder Records</strong> with your shop name in brackets. Even if CertMinder is deleted, you can still open these files and see exactly what happened.</li>
+</ul>
+<p>Click <span class="ui">Keep this folder and open CertMinder</span>. If you would rather keep the records folder somewhere else, such as another drive or the shop server, click <span class="ui">Choose another folder</span> (it asks for your PIN). Do not edit or delete the files in it. Open them to read, or copy the whole folder somewhere safe. You can find this screen again under <strong>Backups and export</strong>, "Outside record copy".</p>
+<figure><img src="img/records-step.png" alt="The Where your records are kept screen showing the database path, the records folder path and the Keep this folder and open CertMinder button" width="620" height="848"><figcaption>An example on Windows. Your computer shows its own folders.</figcaption></figure>
+<p>CertMinder then opens <strong>Home</strong>, with a <strong>Getting started</strong> list. Each step is ticked off by itself as the work is done. The <a href="quick-start.html">quick start</a> walks through them in order.</p>
+</div>
+
+<div class="panel" id="phones">
+<h2>7. Connecting the phones</h2>
+<p>Open <strong>Connect phones</strong> in the office, under Admin in the left-hand menu. It shows the address phones use, as text and as a QR code.</p>
+<ol class="steps">
+<li>Under "The address on printed labels", click <span class="ui">Save http://...</span> (the address found for this computer) and type your PIN. Do this before you print labels: every label carries this address.</li>
+<li>On each phone, join the shop Wi-Fi (the same network as the CertMinder computer).</li>
+<li>Scan the QR code on the Connect phones page with the phone's camera and tap the link. Or type the address shown, for example <code>http://192.168.1.20:8560/floor</code>, into the phone's browser.</li>
+<li>Add it to the home screen. On an iPhone tap Share, then <span class="ui">Add to Home Screen</span>. On Android tap the menu (three dots), then <span class="ui">Add to Home screen</span>.</li>
+</ol>
+<figure><img src="img/connect-phones.png" alt="The Connect phones page with a QR code, the address for phones and three steps" width="680" height="705"><figcaption>Connect phones. The address on your page will be different.</figcaption></figure>
+<p>Leads and the quality manager can open the office from another computer in the shop. The address is on the same page, under "Other computers: the office".</p>
+<div class="note"><strong>Keep the address from changing.</strong> Most routers give a computer a new address now and then, for example after a power cut. If that happens, printed labels stop opening. Home and Connect phones warn you when it happens. To stop it, ask whoever looks after the shop Wi-Fi to give the CertMinder computer a fixed address on the router (often called a DHCP reservation). It takes a few minutes.</div>
+</div>
+
+<div class="panel" id="labels">
+<h2>8. Printing the QR labels</h2>
+<ol class="steps">
+<li>Make sure the label address is saved (step 1 of <a href="#phones">Connecting the phones</a>).</li>
+<li>Open <strong>Register</strong> and click <span class="ui">Print labels</span>.</li>
+<li>Tick the items you want, or click <span class="ui">Choose all shown</span>.</li>
+<li>Under <strong>Paper</strong>, pick <strong>A4 label sheet: 21 per sheet</strong> (63.5 × 38.1 mm labels) or <strong>US Letter plain paper with cut lines: 18 per sheet</strong>. Tick "Draw cut lines" for plain paper.</li>
+<li>Click <span class="ui">Print</span>. In the print box, set the scale to 100% (not "fit to page") so the labels line up.</li>
+<li>Stick each label on its gauge or machine, and scan one with a phone to check it opens.</li>
+</ol>
+<p>A single label can also be printed from an item's own page with <span class="ui">Print label</span>. Labels show the live record when scanned, so they never need reprinting when a gauge is calibrated. Reprint only when the label address changes.</p>
+</div>
+
+<div class="panel" id="daily">
+<h2>9. Every day after that</h2>
+<ul>
+<li>CertMinder starts by itself when the computer is signed in. Nobody needs to open it for the phones to work.</li>
+<li>To open the office on the CertMinder computer, use the <strong>CertMinder</strong> shortcut (Windows), CertMinder in Applications (Mac) or the CertMinder menu entry (Linux). Its address there is <code>http://127.0.0.1:8560/office/</code>.</li>
+<li>Once a week, copy the backups folder (see <a href="#where">where things are</a>) to a USB drive or the shop server. A backup on the same computer does not help if that computer's disk fails.</li>
+</ul>
+</div>
+
+<div class="panel" id="update">
+<h2>10. Updating</h2>
+<p>Download the new version and install it the same way, over the old one (on Windows, run <span class="ui">Install CertMinder</span> from the new download. On a Mac, drag the new CertMinder into Applications and replace the old one. On Linux, run the new <code>./install.sh</code>).</p>
+<p>Your data is kept. Before the new version opens your database for the first time, CertMinder makes a copy of it in the backups folder, named <code>certminder-before-update-...</code>, which is never deleted. Labels, people and settings stay as they were. A database that was last opened by a <em>newer</em> version is never opened by an older one: CertMinder says so and changes nothing.</p>
+<p>After an update, read what changed and repeat the checks your validation calls for (see "When to check again" in the <a href="validation-pack.html">validation pack</a>).</p>
+</div>
+
+<div class="panel" id="uninstall">
+<h2>11. Uninstalling</h2>
+<p>Uninstalling removes the program only. <strong>The data folder and the records folder are kept</strong>, so the records are never lost by uninstalling. Installing CertMinder again later picks the data up as it was.</p>
+<ul>
+<li><span class="os">Windows</span>Start menu, CertMinder, <span class="ui">Uninstall CertMinder</span>. It stops CertMinder and removes the program, the shortcuts, the start at sign-in and the firewall rule (it asks with an administrator prompt: click Yes).</li>
+<li><span class="os">Mac</span>Drag CertMinder from Applications to the Trash. Then, in Finder, choose Go, Go to Folder, type <code>~/Library/LaunchAgents</code> and drag <code>com.shopflow.certminder.plist</code> to the Trash too. That file is what started CertMinder at login. Restart the Mac.</li>
+<li><span class="os">Linux</span>Run <code>~/.local/share/certminder-app/uninstall.sh</code>. It removes the program, the service and the menu entry.</li>
+</ul>
+<p>To remove the records as well, delete the data folder and the records folder yourself, after you have made sure your quality system no longer needs them.</p>
+</div>
+
+<div class="panel" id="where">
+<h2>12. Where your data and records are</h2>
+<div class="wrap"><table>
+<thead><tr><th>What</th><th>Windows</th><th>Mac</th><th>Linux</th></tr></thead>
+<tbody>
+<tr><td data-label="What">The database (<code>certminder.db</code>), certificate files (<code>files</code>), backups (<code>backups</code>) and the log (<code>certminder.log</code>)</td><td data-label="Windows"><code>%LOCALAPPDATA%\CertMinder\data</code></td><td data-label="Mac"><code>~/Library/Application Support/CertMinder/data</code></td><td data-label="Linux"><code>~/.local/share/certminder/data</code></td></tr>
+<tr><td data-label="What">The records folder (spreadsheets, forms, certificate copies)</td><td data-label="Windows"><code>Documents\CertMinder Records (your shop name)</code></td><td data-label="Mac"><code>Documents/CertMinder Records (your shop name)</code></td><td data-label="Linux"><code>~/Documents/CertMinder Records (your shop name)</code></td></tr>
+<tr><td data-label="What">The program itself</td><td data-label="Windows"><code>%LOCALAPPDATA%\Programs\CertMinder</code></td><td data-label="Mac">Applications, CertMinder</td><td data-label="Linux"><code>~/.local/share/certminder-app</code></td></tr>
+</tbody></table></div>
+<p style="margin-top:.75rem">The records folder is wherever you chose at set-up, if you chose another one. The exact folders for your computer are always shown in the office under <strong>Backups and export</strong>, with Copy buttons. To open <code>%LOCALAPPDATA%</code> on Windows, paste it into the address bar of File Explorer. On a Mac, <code>~/Library</code> is hidden: in Finder choose Go, Go to Folder and paste the path.</p>
+</div>
+
+<div class="panel" id="phone-help">
+<h2>13. If a phone cannot connect</h2>
+<p>Go down this list. Most problems are the first two.</p>
+<ol class="steps">
+<li><strong>Is the phone on the shop Wi-Fi?</strong> Not on mobile data and not on a guest network. Turn mobile data off and try again. Many guest networks keep phones apart from the computers.</li>
+<li><strong>Is the CertMinder computer on, awake and signed in?</strong> Open the CertMinder shortcut on it. If the office page opens there, CertMinder is running.</li>
+<li><strong>Is the address right?</strong> Compare the address the phone opened with the one on <strong>Connect phones</strong>. It must include <code>:8560</code>. If Connect phones shows a red box "Phones cannot reach CertMinder yet", CertMinder was started by hand for this computer only: restart the computer, or open it from the CertMinder shortcut.</li>
+<li><strong>Has the computer's address changed?</strong> Home and Connect phones say so when the address on the labels no longer matches this computer. Click <span class="ui">Update it to...</span>, reprint the labels, and ask for a fixed address on the router.</li>
+<li><strong>Is the firewall letting it in?</strong> On Windows, the network must be set to Private (Settings, Network and internet, your network, Private network), and the CertMinder rule must exist: run Install CertMinder again and click Yes at the administrator prompt. On a Mac, System Settings, Network, Firewall, Options: CertMinder (or "node") must be set to allow incoming connections. Some antivirus programs have their own firewall: allow CertMinder there, or port 8560 on the local network.</li>
+<li><strong>Does the router keep Wi-Fi devices apart?</strong> Some routers have "client isolation" or "AP isolation" turned on. Ask whoever looks after the Wi-Fi to turn it off for the shop network, or connect the CertMinder computer and phones to the same network.</li>
+</ol>
+<div class="note">Never open port 8560 to the internet on the router. CertMinder is meant for the shop network only.</div>
+</div>
+
+<div class="panel" id="other-help">
+<h2>14. Other problems</h2>
+<ul>
+<li><strong>"This site can't be reached" on the CertMinder computer.</strong> CertMinder is not running. Open the CertMinder shortcut, or restart the computer. If it still does not start, look at <code>certminder.log</code> in the data folder: its last lines say why in plain words.</li>
+<li><strong>"CertMinder is already running".</strong> Nothing is wrong. It means it was started twice. The second start does nothing.</li>
+<li><strong>A warning on Home that the outside record copy is behind.</strong> The records folder could not be written, for example a USB drive was unplugged. Plug it back in. CertMinder catches up in order by itself and loses nothing.</li>
+<li><strong>Somebody forgot their PIN.</strong> The quality manager opens People, then Reset PIN.</li>
+<li><strong>The quality manager forgot their PIN.</strong> A second quality manager can reset it, which is why People suggests having two. Without a second one, the only way back in is to restore the latest backup with a new PIN, using the restore tool described in the README under "Restoring". Add a second quality manager now so this never happens.</li>
+</ul>
+</div>
+
+</main>
+</body>
+</html>

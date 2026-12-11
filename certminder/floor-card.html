@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CertMinder floor card</title>
+<style>
+:root{color-scheme:dark;--ground:#111927;--panel:#1F2B3F;--line:rgba(255,255,255,.14);--line-2:rgba(255,255,255,.3);--ink:#EEF2F8;--ink-2:#C6CFDD;--muted:#98A6BB;--acc:#5CC8FF;--ok:#5ED9B7;--stop:#FF8A7A;--r:.5rem;
+  --f-head:"Archivo","Segoe UI",system-ui,sans-serif;--f-body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 1.2rem/1.45 var(--f-body)}
+main{max-width:60rem;margin:0 auto;padding:1.5rem 1rem 3rem}
+h1{font:700 2.2rem/1.1 var(--f-head);letter-spacing:-.02em;margin:0}
+.sub{color:var(--ink-2);margin:.35rem 0 1.25rem;font-size:1.15rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:calc(var(--r)*2);padding:1rem 1.15rem}
+.card h2{display:flex;align-items:center;gap:.6rem;font:700 1.45rem/1.15 var(--f-head);margin:0 0 .5rem}
+.n{flex:none;display:inline-flex;align-items:center;justify-content:center;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--acc);color:#0B1320;font:800 1.2rem/1 var(--f-mono)}
+.card p{margin:0 0 .4rem}
+.card ul{margin:0;padding-left:1.2rem}
+.card li+li{margin-top:.2rem}
+.tap{font-weight:700;border:2px solid var(--line-2);border-radius:.35rem;padding:0 .35rem;white-space:nowrap}
+.red{border-color:rgba(255,138,122,.7)}
+.red .n{background:var(--stop)}
+.sign{display:block;border-radius:var(--r);padding:.45rem .7rem;margin:.35rem 0;font-weight:800;font-size:1.25rem}
+.sign.go{background:rgba(94,217,183,.15);border:2px solid var(--ok);color:var(--ok)}
+.sign.stop{background:rgba(255,138,122,.15);border:2px solid var(--stop);color:var(--stop)}
+.blank{display:inline-block;min-width:10rem;border-bottom:2px solid var(--line-2);height:1.3em;vertical-align:bottom}
+.foot{margin-top:1rem;color:var(--muted);font-size:1rem}
+@media (max-width:640px){.grid{grid-template-columns:1fr}h1{font-size:1.8rem}}
+@media print{
+  :root{color-scheme:light;--ground:#fff;--panel:#fff;--line:#555;--line-2:#000;--ink:#000;--ink-2:#222;--muted:#333;--acc:#000;--ok:#000;--stop:#000}
+  @page{size:auto;margin:10mm}
+  html{background:#fff}
+  body{font-size:14pt;line-height:1.4}
+  main{max-width:none;padding:0}
+  h1{font-size:26pt}
+  .sub{font-size:15pt;margin:1mm 0 4mm}
+  .grid{gap:4mm}
+  .card{padding:3.5mm 4.5mm;break-inside:avoid;border-width:1.5pt}
+  .card h2{font-size:17pt;margin-bottom:1.5mm}
+  .n{color:#fff;width:9mm;height:9mm;font-size:13pt}
+  .red{border-width:3pt;border-color:#000}
+  .red .n{background:#000}
+  .sign{font-size:16pt;padding:1.5mm 3mm;margin:1.5mm 0}
+  .sign.go{background:#fff;border:1.5pt solid #000}
+  .sign.stop{background:#000;color:#fff;border:1.5pt solid #000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .foot{font-size:13pt;margin-top:5mm}
+}
+</style>
+</head>
+<body>
+<main>
+
+<h1>CertMinder on the floor</h1>
+<p class="sub">Before you use a gauge on a job: scan it, check it says OK, log the job.</p>
+
+<div class="grid">
+
+<section class="card">
+<h2><span class="n">1</span>Scan the label</h2>
+<p>Open the phone camera. Point it at the QR label on the gauge. Tap the link.</p>
+<p>No label? Open CertMinder on the phone and type the gauge ID under <span class="tap">Find a gauge</span>.</p>
+</section>
+
+<section class="card">
+<h2><span class="n">2</span>Sign in</h2>
+<p>Once a shift. Tap <span class="tap">Using it on a job</span>, tap your name, type your PIN.</p>
+<p>It stays signed in for 12 hours. Sharing the phone? Tap <span class="tap">Sign out</span> when you are done.</p>
+</section>
+
+<section class="card">
+<h2><span class="n">3</span>Log the job</h2>
+<p>Tap <span class="tap">Using it on a job</span>. Type the job number. Tap <span class="tap">Log it</span>.</p>
+<p>On a machine's label, tap <span class="tap">Running a job on it</span> instead.</p>
+<p>Write the gauge ID on the traveler as usual.</p>
+</section>
+
+<section class="card">
+<h2><span class="n">4</span>Quick check</h2>
+<p>If the phone asks for one: measure the check value it shows, type your reading, tap <span class="tap">Record the reading</span>.</p>
+<p>Reading outside the limits? The gauge is taken out of use. Red-tag it.</p>
+</section>
+
+<section class="card red">
+<h2><span class="n">!</span>What red means</h2>
+<span class="sign go">OK to use, due ...</span>
+<p>Use it.</p>
+<span class="sign stop">Do not use: ...</span>
+<p>Do not use it on a job. Put it on <span class="blank"></span> or hand it to <span class="blank"></span></p>
+</section>
+
+<section class="card red">
+<h2><span class="n">!</span>Something's wrong</h2>
+<p>Dropped it? Damaged? Reads wrong? Tap <span class="tap">Something's wrong with it</span>, pick what happened, tap <span class="tap">Report it and take it out of use</span>.</p>
+<p>Then stop using it and red-tag it.</p>
+</section>
+
+</div>
+
+<p class="foot">Phone will not open CertMinder? Check it is on the shop Wi-Fi, not mobile data. Still stuck? Tell <span class="blank"></span></p>
+
+</main>
+</body>
+</html>

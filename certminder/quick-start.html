@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CertMinder quick start</title>
+<style>
+:root{color-scheme:dark;--ground:#111927;--bg:#151E2C;--panel:#1F2B3F;--line:rgba(255,255,255,.11);--line-2:rgba(255,255,255,.22);--ink:#EEF2F8;--ink-2:#C6CFDD;--muted:#98A6BB;--acc:#5CC8FF;--ok:#5ED9B7;--warn:#FFC46B;--stop:#FF8A7A;--r:.4rem;
+  --f-head:"Archivo","Segoe UI",system-ui,sans-serif;--f-body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 1.02rem/1.65 var(--f-body)}
+main{max-width:52rem;margin:0 auto;padding:2.5rem 1rem 4rem}
+h1,h2,h3{font-family:var(--f-head);font-weight:650;letter-spacing:-.015em;line-height:1.2;margin:0}
+h1{font-size:2rem}
+h2{font-size:1.35rem;margin-bottom:.75rem}
+h3{font-size:1.08rem;margin:1.25rem 0 .5rem}
+p{margin:0 0 .75rem}
+ul,ol{margin:0 0 .75rem;padding-left:1.4rem}
+li+li{margin-top:.4rem}
+a{color:var(--acc)}
+.eyebrow{font:600 .72rem/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-bottom:.6rem}
+.lead{color:var(--ink-2);font-size:1.1rem;max-width:62ch}
+.meta{display:flex;flex-wrap:wrap;gap:.3rem 1.5rem;color:var(--muted);font-size:.9rem;margin-top:1rem}
+.meta b{color:var(--ink)}
+.guides{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.25rem}
+.guides a{display:inline-block;padding:.35rem .8rem;border:1px solid var(--line-2);border-radius:999px;text-decoration:none;font-size:.9rem}
+.guides a[aria-current]{background:var(--acc);color:#0B1320;border-color:var(--acc);font-weight:600}
+.panel{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:calc(var(--r)*2);padding:1.25rem 1.35rem;margin-top:1.5rem}
+.panel::before{content:"";position:absolute;left:-1px;top:-1px;width:1.6rem;height:1.6rem;border-top:2px solid var(--acc);border-left:2px solid var(--acc);border-top-left-radius:calc(var(--r)*2)}
+.note{border:1px solid rgba(255,196,107,.45);border-left:4px solid var(--warn);background:rgba(255,196,107,.1);border-radius:var(--r);padding:.8rem 1rem;margin:.75rem 0}
+.good{border:1px solid rgba(94,217,183,.4);border-left:4px solid var(--ok);background:rgba(94,217,183,.08);border-radius:var(--r);padding:.8rem 1rem;margin:.75rem 0}
+.steps{counter-reset:s;list-style:none;padding-left:0}
+.steps>li{counter-increment:s;position:relative;padding-left:2.4rem;min-height:1.8rem}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--bg);border:1px solid var(--line-2);color:var(--acc);font:700 .85rem/1.65rem var(--f-mono);text-align:center}
+.ui{font-weight:650;color:var(--ink);background:var(--bg);border:1px solid var(--line-2);border-radius:.3rem;padding:0 .35rem;white-space:nowrap}
+code,.mono{font-family:var(--f-mono);font-size:.9em}
+code{background:var(--bg);border:1px solid var(--line);border-radius:.25rem;padding:.05rem .35rem;overflow-wrap:anywhere}
+.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{text-align:left;vertical-align:top;padding:.55rem .7rem;border-bottom:1px solid var(--line)}
+thead th{font:600 .7rem/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+figure{margin:1rem 0 1.25rem}
+figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line-2);border-radius:var(--r)}
+figcaption{color:var(--muted);font-size:.86rem;margin-top:.4rem}
+.toc{columns:2;column-gap:2rem;padding-left:1.2rem}
+.os{display:inline-block;font:600 .7rem/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ground);background:var(--acc);border-radius:.25rem;padding:.25rem .45rem;margin-right:.5rem;vertical-align:.15rem}
+@media (max-width:640px){
+  h1{font-size:1.6rem}
+  .toc{columns:1}
+  .wrap table,.wrap tbody,.wrap tr,.wrap td{display:block;width:100%}
+  .wrap thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+  .wrap tr{border:1px solid var(--line);border-radius:var(--r);margin-bottom:.6rem;padding:.3rem 0}
+  .wrap td{border:0;padding:.3rem .8rem}
+  .wrap td[data-label]::before{content:attr(data-label);display:block;font:600 .66rem/1.6 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}}
+@media print{
+  :root{color-scheme:light;--ground:#fff;--panel:#fff;--bg:#f3f3f3;--ink:#000;--ink-2:#222;--muted:#444;--line:#bbb;--line-2:#777;--acc:#000}
+  @page{margin:16mm}
+  html{background:#fff}
+  body{font-size:10.5pt}
+  main{padding:0;max-width:none}
+  .guides{display:none}
+  .panel{border-color:#999;padding:.8rem 1rem;break-inside:auto}
+  .panel::before{display:none}
+  .note,.good{background:#fff;border-color:#666}
+  .os{background:#000;color:#fff}
+  .steps>li::before{background:#fff;color:#000;border-color:#000}
+  figure{break-inside:avoid}
+  figure img{max-height:110mm;width:auto}
+  a{color:#000;text-decoration:none}
+  h2,h3{break-after:avoid}
+}
+</style>
+</head>
+<body>
+<main>
+
+<p class="eyebrow">CertMinder 1.0.0 · quick start</p>
+<h1>Your first day with CertMinder</h1>
+<p class="lead">For the quality manager. The order to do things in on the first day, so that by the end the floor scans labels and every gauge shows the right status. CertMinder is installed already (see the <a href="install-guide.html">install guide</a>).</p>
+<div class="meta"><span>For <b>CertMinder 1.0.0</b></span><span>Written <b>10 Dec 2026</b></span><span>By <b>Shopflow</b></span></div>
+<nav class="guides" aria-label="CertMinder guides">
+<a href="install-guide.html">Install guide</a>
+<a href="quick-start.html" aria-current="page">Quick start for the quality manager</a>
+<a href="floor-card.html">Floor card</a>
+<a href="validation-pack.html">Validation pack</a>
+</nav>
+
+<div class="good"><strong>The one rule to know.</strong> Nothing can be marked "OK to use" by typing it. A gauge becomes usable only when you record a calibration and review its certificate. Until then, its label says "Do not use". Plan the first day so the certificates are reviewed before the floor starts scanning.</div>
+
+<div class="panel">
+<h2>The day in order</h2>
+<ol class="toc">
+<li><a href="#setup">Set-up</a></li>
+<li><a href="#settings">Your procedure's rules</a></li>
+<li><a href="#people">Add people</a></li>
+<li><a href="#labs">Add your labs</a></li>
+<li><a href="#items">Add items, or import them</a></li>
+<li><a href="#labels">Print labels</a></li>
+<li><a href="#phones">Connect phones</a></li>
+<li><a href="#cal">First calibrations</a></li>
+<li><a href="#home">What to watch on Home</a></li>
+<li><a href="#summary">The weekly summary</a></li>
+<li><a href="#lookbacks">Look-backs</a></li>
+<li><a href="#backups">Backups</a></li>
+</ol>
+</div>
+
+<div class="panel" id="setup">
+<h2>1. Set-up</h2>
+<p>On the CertMinder computer, the first page is <strong>Set up CertMinder</strong>. Type the shop name, your name and a PIN of 4 to 8 digits, then click <span class="ui">Set up and sign in</span>. You are the quality manager.</p>
+<p>The next screen, <strong>Where your records are kept</strong>, shows the database and the records folder of spreadsheets in your Documents folder. Note both, then click <span class="ui">Keep this folder and open CertMinder</span> (or <span class="ui">Choose another folder</span> for another drive or the shop server).</p>
+<p><strong>Home</strong> now shows a <strong>Getting started</strong> list. Each step ticks itself off as the work is done, so you can always see what is left.</p>
+</div>
+
+<div class="panel" id="settings">
+<h2>2. Your procedure's rules</h2>
+<p>Open <strong>Settings</strong> (under Admin). Enter the values from your calibration procedure, then click <span class="ui">Save changes</span> and type your PIN. Every change is kept in the history with your name.</p>
+<ul>
+<li><strong>Reminder days:</strong> how many days before the due date the owner is reminded, for example 30, 14, 7.</li>
+<li><strong>Tell the quality manager too, from</strong> and <strong>Due soon:</strong> when you are reminded as well, and when an item shows "due soon" (it can still be used).</li>
+<li><strong>Using an item that must not be used:</strong> <em>Block it (safer)</em> stops anyone logging an overdue, quarantined, out or uncalibrated item. <em>Warn, and record the reason</em> lets them go on with a reason, and the use then waits on Home for your review.</li>
+<li><strong>Shortest interval</strong>, <strong>Longest interval</strong> and <strong>Longest extension</strong>.</li>
+<li><strong>Where quarantined items go:</strong> for example "the red-tag shelf in the QC room". The phone shows this when a gauge is taken out of use.</li>
+</ul>
+</div>
+
+<div class="panel" id="people">
+<h2>3. Add people</h2>
+<p>Open <strong>People</strong> and click <span class="ui">Add a person</span>. Type their name as they will pick it on the sign-in screen, choose a role, give them a PIN, and type your own PIN to confirm. Tell each person their PIN in person.</p>
+<div class="wrap"><table>
+<thead><tr><th>Role</th><th>What they can do</th></tr></thead>
+<tbody>
+<tr><td data-label="Role"><strong>Floor</strong></td><td data-label="What they can do">Scan labels, log which job a gauge is used on, do quick checks, report problems.</td></tr>
+<tr><td data-label="Role"><strong>Lead</strong></td><td data-label="What they can do">As floor, plus own gauges and hand them to the lab, and see the office working pages (Home, Register, Look-backs, Lab runs, Audit lookup and others).</td></tr>
+<tr><td data-label="Role"><strong>Quality manager</strong></td><td data-label="What they can do">Everything: reviews certificates, decides look-backs, grants extensions, changes intervals, settings and people.</td></tr>
+</tbody></table></div>
+<figure><img src="img/add-person.png" alt="The Add a person form with Name, Role, Their PIN and Your PIN" width="512" height="612"><figcaption>Add a person. Changing people needs your PIN.</figcaption></figure>
+<div class="note"><strong>Make a second quality manager.</strong> If you are the only one and you are away, nobody can review certificates or change settings. If you forget your PIN, a second quality manager can reset it.</div>
+</div>
+
+<div class="panel" id="labs">
+<h2>4. Add your labs</h2>
+<p>Open <strong>Lab runs</strong> and click <span class="ui">Add a lab</span> for each calibration lab you send to: name, accreditation number, when the accreditation expires, and whether it is an approved supplier. Approving a lab needs your PIN. Only an approved lab's certificate can put a gauge back in service, and CertMinder warns 60 days before an accreditation runs out.</p>
+</div>
+
+<div class="panel" id="items">
+<h2>5. Add items, or import them</h2>
+<h3>One at a time</h3>
+<p>Open <strong>Register</strong> and click <span class="ui">Add item</span>. Choose gauge or machine, then the ID as printed on the label (for example M-11), a description a machinist would recognise, location, owner (who gets the reminders), who calibrates it and the interval in days. Tick <strong>Ask for a quick check before each use</strong> and fill in the check value and tolerance if your procedure wants one. Click <span class="ui">Add to the register</span>.</p>
+<p>A gauge used only at one machine can be <strong>Stationed at</strong> that machine. Then its use is that machine's jobs, and nobody has to scan it for each job.</p>
+<h3>From your spreadsheet</h3>
+<p>Click <span class="ui">Import</span> on the Register. In your spreadsheet, select the header row and every row below it, copy, and paste into the box. Click <span class="ui">Read the rows</span>. CertMinder matches the columns by their headings (change any that are wrong), then lists each row as ready or needing a fix, for example an owner who is not in People yet. Fix the sheet and paste again, or import the good rows now. <span class="ui">Fill in an example</span> shows what it expects.</p>
+<p>Every imported gauge starts as <strong>awaiting first calibration</strong>. Dates of the last calibration in your sheet are shown "as claimed" until you record the calibration with its certificate.</p>
+</div>
+
+<div class="panel" id="labels">
+<h2>6. Print labels</h2>
+<p>First open <strong>Connect phones</strong> and, under "The address on printed labels", click <span class="ui">Save http://...</span> and type your PIN. Every label carries this address, so set it before printing.</p>
+<p>Then on the Register click <span class="ui">Print labels</span>, tick the items (or <span class="ui">Choose all shown</span>), pick the paper and click <span class="ui">Print</span>. Stick each label where it will not wear off, and scan one to check it opens.</p>
+<figure><img src="img/print-labels.png" alt="The Print labels page with an item ticked, the paper choice and the label sheet preview" width="760" height="602"><figcaption>Print labels: choose items, check the sheet, then print.</figcaption></figure>
+</div>
+
+<div class="panel" id="phones">
+<h2>7. Connect phones</h2>
+<p>On <strong>Connect phones</strong>, each person scans the QR code with their phone camera (on the shop Wi-Fi) and adds the page to their home screen. Then show them the <a href="floor-card.html">floor card</a>: scan, sign in once per shift, log the job. Print the card and pin it by the machines.</p>
+<p>If a phone cannot open it, see "If a phone cannot connect" in the <a href="install-guide.html#phone-help">install guide</a>.</p>
+</div>
+
+<div class="panel" id="cal">
+<h2>8. First calibrations</h2>
+<p>For each gauge, record the calibration it already has, from its current certificate. Open <strong>Certificates</strong> (or the item, then <span class="ui">Record its first calibration</span>) and click <span class="ui">Review certificate</span>.</p>
+<ol class="steps">
+<li>Choose who calibrated it: <span class="ui">An outside lab</span> or <span class="ui">Our shop (in-house)</span>.</li>
+<li>Attach the certificate: a PDF from the lab, or a phone photo of the paper certificate (up to 15 MB). It shows beside the questions so you can read it.</li>
+<li>Pick the lab and answer the six questions from the certificate: right item and serial number, lab approved, traceable to national standards, found in tolerance, left in tolerance, and the calibration date as printed.</li>
+<li>Read <strong>What happens when you save</strong>. For a good certificate it says the gauge goes back in service and when it is next due (the calibration date plus the interval).</li>
+<li>Click <span class="ui">Save review</span> and type your PIN. The review is saved with your name and cannot be changed afterwards.</li>
+</ol>
+<figure><img src="img/review-certificate.png" alt="The Review certificate page showing the certificate, the six review questions answered yes and the outcome Back in service" width="700" height="990"><figcaption>Reviewing a certificate. It cannot be saved with a question left unanswered.</figcaption></figure>
+<p>If the certificate says it was found out of tolerance, CertMinder opens a look-back for you (see below). Items calibrated in-house need the reference standard used, and that standard must itself be in date on the day.</p>
+</div>
+
+<div class="panel" id="home">
+<h2>9. What to watch on Home each day</h2>
+<p>Home is the one page to open each morning. Each tile shows a count, and the lists below them say what to do.</p>
+<figure><img src="img/home.png" alt="Home with tiles for Overdue, Used while not in service, Late back from the lab, Due soon, Out at the lab, Certificates to review, Open look-backs, Maintenance due now and Lab accreditations, and the Reminders today list" width="760" height="579"><figcaption>Home on a quiet day: one caliper due soon.</figcaption></figure>
+<ul>
+<li><strong>Overdue</strong> and <strong>Due soon:</strong> book them, or put them on a lab run (<span class="ui">Build a lab run</span>).</li>
+<li><strong>Certificates to review:</strong> gauges back from the lab, waiting for you. They cannot be used until you review them.</li>
+<li><strong>Open look-backs:</strong> a gauge was found bad or reported damaged. Decide every job on it.</li>
+<li><strong>Used while not in service:</strong> only on "Warn" in Settings. Review each one.</li>
+<li><strong>Late back from the lab</strong>, <strong>Out at the lab</strong>, <strong>Maintenance due now</strong> and <strong>Lab accreditations</strong>.</li>
+<li><strong>Reminders today:</strong> who to tell about what today. Reminders are shown here only. Nothing is emailed, so tell the owner yourself.</li>
+<li><strong>Warnings</strong> at the top, when there are any: the outside record copy is behind, the records check found something, or this computer's network address changed. Each says what to do.</li>
+</ul>
+</div>
+
+<div class="panel" id="summary">
+<h2>10. The weekly summary</h2>
+<p>Click <span class="ui">Weekly summary</span> on Home, then <span class="ui">Print</span>. It fits on one or two sheets: overdue, due in the next 30 days or by the end of the month, out at the lab, certificates to review, uses while not in service, open look-backs, maintenance due, and your labs. Many shops pin it up or take it to the weekly meeting.</p>
+</div>
+
+<div class="panel" id="lookbacks">
+<h2>11. Look-backs</h2>
+<p>When a gauge is found out of tolerance at calibration, fails a quick check, or someone taps "Something's wrong with it" on the floor, CertMinder takes it out of use at once and opens a look-back. The look-back lists every job the gauge was used on since its last good calibration (for a stationed gauge, the jobs run on its machine). Open it from <strong>Look-backs</strong> or Home, and for each job choose a decision, no effect (with the reason), re-inspect, or tell the customer, and add jobs from travelers by hand if they were not logged. It cannot be closed until every job has a decision. Then write a short summary and click <span class="ui">Close look-back</span> with your PIN. It stays on Home and in the weekly summary until then.</p>
+</div>
+
+<div class="panel" id="backups">
+<h2>12. Backups</h2>
+<p>CertMinder copies its database once a day by itself and keeps the newest 14 copies. Once a week, open <strong>Backups and export</strong> and copy the newest backup file to a USB drive or the shop server. The records folder is a second, independent copy of every record. Keeping it on another drive or the shop server is even better.</p>
+<p>Before you rely on CertMinder, work through the <a href="validation-pack.html">validation pack</a> and keep the signed copy with your quality records.</p>
+</div>
+
+</main>
+</body>
+</html>

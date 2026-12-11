@@ -35,3 +35,8 @@ input.bad { border-color: #FF9C8F; }
 .clip { margin: 2rem 0 0; display: grid; gap: .7rem; }
 .clip video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #0B111B; border: 1px solid var(--line, rgba(255,255,255,.14)); border-radius: var(--r2); }
 .clip figcaption { font: 500 .8rem/1.3 var(--f-mono); letter-spacing: .04em; color: var(--muted); }
+#cm-download .cmd { display: grid; gap: 1rem; }
+#cm-download .tag { justify-self: start; width: fit-content; }
+.cmd-list { display: grid; gap: .6rem; }
+.cmd-list .btn { justify-content: space-between; width: 100%; }
+.cmd-list .btn small { font: 500 .75rem/1.2 var(--f-mono); opacity: .75; letter-spacing: .03em; }

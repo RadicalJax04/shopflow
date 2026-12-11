@@ -159,6 +159,23 @@
         });
       });
     },
+    // Downloads (CertMinder): a short-lived link to a file in the private bucket course-content/<product>/<file>.
+    // Signed with the visitor's own session, so the bucket rule (has_access) decides.
+    'GET /api/download': function (sb, b, url) {
+      var product = String(url.searchParams.get('product') || '');
+      var file = String(url.searchParams.get('file') || '');
+      if (!/^[a-z0-9-]{2,40}$/.test(product) || !/^[A-Za-z0-9][A-Za-z0-9._-]{0,120}$/.test(file)) throw new Plain(400, 'Which file?');
+      return needUser(sb).then(function () {
+        return sb.storage.from('course-content').createSignedUrl(product + '/' + file, 300, { download: file }).then(function (r) {
+          if (r.error || !r.data || !r.data.signedUrl) {
+            var st = (r.error && (r.error.statusCode || r.error.status)) || 0;
+            if (st && Number(st) < 500) throw new Plain(404, 'That download is not available yet.');
+            throw new Plain(502, UNREACHABLE);
+          }
+          return { url: r.data.signedUrl };
+        });
+      });
+    },
     'POST /api/signup': function (sb, b) {
       var email = cleanEmail(b.email);
       if (!validEmail(email)) throw new Plain(400, 'Enter a valid email address.', { field: 'email' });
