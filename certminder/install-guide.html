@@ -74,10 +74,10 @@ figcaption{color:var(--muted);font-size:.86rem;margin-top:.4rem}
 <body>
 <main>
 
-<p class="eyebrow">CertMinder 1.0.0 · install guide</p>
+<p class="eyebrow">CertMinder 1.0.1 · install guide</p>
 <h1>Installing CertMinder</h1>
 <p class="lead">How to put CertMinder on the shop's computer, connect the phones and print the labels. No technical help is needed. Set aside about an hour, most of it for adding your gauges.</p>
-<div class="meta"><span>For <b>CertMinder 1.0.0</b></span><span>Written <b>10 Dec 2026</b></span><span>By <b>Shopflow</b></span></div>
+<div class="meta"><span>For <b>CertMinder 1.0.1</b></span><span>Written <b>10 Dec 2026</b></span><span>By <b>Shopflow</b></span></div>
 <nav class="guides" aria-label="CertMinder guides">
 <a href="install-guide.html" aria-current="page">Install guide</a>
 <a href="quick-start.html">Quick start for the quality manager</a>
@@ -124,11 +124,11 @@ figcaption{color:var(--muted);font-size:.86rem;margin-top:.4rem}
 <div class="wrap"><table>
 <thead><tr><th>Your computer</th><th>Download</th></tr></thead>
 <tbody>
-<tr><td data-label="Your computer">Windows 10 or 11</td><td data-label="Download"><code>CertMinder-1.0.0-Setup.exe</code></td></tr>
-<tr><td data-label="Your computer">Mac with Apple silicon (Apple menu, About This Mac, says "Apple M1", "M2" and so on)</td><td data-label="Download"><code>CertMinder-1.0.0-mac-apple-silicon.zip</code></td></tr>
-<tr><td data-label="Your computer">Mac with Intel (About This Mac says "Intel")</td><td data-label="Download"><code>CertMinder-1.0.0-mac-intel.zip</code></td></tr>
-<tr><td data-label="Your computer">Linux: Ubuntu, Linux Mint, Debian and similar (64-bit Intel or AMD)</td><td data-label="Download"><code>certminder_1.0.0_amd64.deb</code></td></tr>
-<tr><td data-label="Your computer">Other 64-bit Linux, or no administrator password</td><td data-label="Download"><code>CertMinder-1.0.0-linux.tar.gz</code></td></tr>
+<tr><td data-label="Your computer">Windows 10 or 11</td><td data-label="Download"><code>CertMinder-1.0.1-Setup.exe</code></td></tr>
+<tr><td data-label="Your computer">Mac with Apple silicon (Apple menu, About This Mac, says "Apple M1", "M2" and so on)</td><td data-label="Download"><code>CertMinder-1.0.1-mac-apple-silicon.zip</code></td></tr>
+<tr><td data-label="Your computer">Mac with Intel (About This Mac says "Intel")</td><td data-label="Download"><code>CertMinder-1.0.1-mac-intel.zip</code></td></tr>
+<tr><td data-label="Your computer">Linux: Ubuntu, Linux Mint, Debian and similar (64-bit Intel or AMD)</td><td data-label="Download"><code>certminder_1.0.1_amd64.deb</code></td></tr>
+<tr><td data-label="Your computer">Other 64-bit Linux, or no administrator password</td><td data-label="Download"><code>CertMinder-1.0.1-linux.tar.gz</code></td></tr>
 </tbody></table></div>
 <p style="margin-top:.75rem"><code>SHA256SUMS.txt</code> lists a fingerprint for each download, so whoever looks after your computers can check the file arrived whole. You can skip it.</p>
 </div>
@@ -136,7 +136,7 @@ figcaption{color:var(--muted);font-size:.86rem;margin-top:.4rem}
 <div class="panel" id="windows">
 <h2><span class="os">Windows</span>3. Install on Windows</h2>
 <ol class="steps">
-<li>Double-click <code>CertMinder-1.0.0-Setup.exe</code> in your Downloads folder (or click it in the browser's downloads list).</li>
+<li>Double-click <code>CertMinder-1.0.1-Setup.exe</code> in your Downloads folder (or click it in the browser's downloads list).</li>
 <li>Windows may show a blue box, <strong>"Windows protected your PC"</strong>. This is because the installer is not yet signed with a certificate from Microsoft. Click <span class="ui">More info</span>, then <span class="ui">Run anyway</span>.</li>
 <li>The <strong>Install CertMinder</strong> window opens. Click <span class="ui">Install</span>. No administrator password is needed: CertMinder installs for you, in <code>%LOCALAPPDATA%\Programs\CertMinder</code>. It adds a <strong>CertMinder</strong> icon on the desktop and in the Start menu, and sets CertMinder to start by itself (hidden, no window) whenever you sign in to Windows.</li>
 <li>Windows then asks once, with an administrator prompt, <strong>"Do you want to allow this app to make changes to your device?"</strong> Click <span class="ui">Yes</span>. This lets phones on your private shop network reach CertMinder (it opens port 8560 on private networks only). If you click No, CertMinder still works on this computer, but phones cannot connect. Run the Setup again to be asked again.</li>
@@ -163,13 +163,13 @@ figcaption{color:var(--muted);font-size:.86rem;margin-top:.4rem}
 <h2><span class="os">Linux</span>5. Install on Linux</h2>
 <p><strong>Ubuntu, Linux Mint, Debian and similar:</strong></p>
 <ol class="steps">
-<li>Double-click <code>certminder_1.0.0_amd64.deb</code> in your Downloads folder. The software installer opens (Software Install, App Center, or Package Installer on Linux Mint).</li>
+<li>Double-click <code>certminder_1.0.1_amd64.deb</code> in your Downloads folder. The software installer opens (Software Install, App Center, or Package Installer on Linux Mint).</li>
 <li>Click <span class="ui">Install</span> (or <span class="ui">Install Package</span>) and type your password. CertMinder goes into <code>/opt/certminder</code> with a <strong>CertMinder</strong> entry in the applications menu. (If double-clicking opens an archive viewer instead, right-click the file, choose Open With, and pick the software installer.)</li>
 <li>Open <strong>CertMinder</strong> from the applications menu. This first open sets CertMinder to start by itself when you log in, starts it and opens the office page in your browser.</li>
 <li>If the computer has a firewall turned on (for example ufw), allow port 8560 from the shop network so phones can connect.</li>
 <li>Set-up begins in the browser. Go on to <a href="#first">The first start</a>.</li>
 </ol>
-<p><strong>Other Linux, or without an administrator password:</strong> extract <code>CertMinder-1.0.0-linux.tar.gz</code> (right-click, Extract Here), open the extracted folder and double-click <strong>Install CertMinder</strong>. If the file manager asks, choose Run, or Launch Anyway, or Mark as Trusted (on Ubuntu, right-click it first and choose Allow Launching). No password is needed. A window shows the progress, and you press Enter to close it at the end. (In a terminal, <code>./install.sh</code> in that folder does the same.) It copies CertMinder to <code>~/.local/share/certminder-app</code>, adds a service that starts it when you log in and a <strong>CertMinder</strong> menu entry, starts it and opens the office page.</p>
+<p><strong>Other Linux, or without an administrator password:</strong> extract <code>CertMinder-1.0.1-linux.tar.gz</code> (right-click, Extract Here), open the extracted folder and double-click <strong>Install CertMinder</strong>. If the file manager asks, choose Run, or Launch Anyway, or Mark as Trusted (on Ubuntu, right-click it first and choose Allow Launching). No password is needed. A window shows the progress, and you press Enter to close it at the end. (In a terminal, <code>./install.sh</code> in that folder does the same.) It copies CertMinder to <code>~/.local/share/certminder-app</code>, adds a service that starts it when you log in and a <strong>CertMinder</strong> menu entry, starts it and opens the office page.</p>
 </div>
 
 <div class="panel" id="first">
