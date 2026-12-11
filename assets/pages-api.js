@@ -17,9 +17,9 @@
   var courseUrl = function (id) { return 'course/index.html?c=' + id; };
   var FALLBACK_PRODUCTS = [
     { id: 'basics', kind: 'course', title: 'ISO 13485 Basics', price_cents: 0 },
-    { id: 'indepth', kind: 'course', title: 'ISO 13485 In Depth', price_cents: 2999 },
-    { id: 'machinist', kind: 'course', title: 'ISO 13485 for Machinists and Operators', price_cents: 1999 },
-    { id: 'inspector', kind: 'course', title: 'ISO 13485 for Inspectors', price_cents: 1999 },
+    { id: 'indepth', kind: 'course', title: 'ISO 13485 In Depth', price_cents: 0 },
+    { id: 'machinist', kind: 'course', title: 'ISO 13485 for Machinists and Operators', price_cents: 0 },
+    { id: 'inspector', kind: 'course', title: 'ISO 13485 for Inspectors', price_cents: 0 },
     { id: 'all', kind: 'bundle', title: 'All courses', price_cents: 4999 }
   ];
   var realFetch = window.fetch.bind(window);

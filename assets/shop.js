@@ -18,7 +18,7 @@
       var id = b.dataset.product, c = course(id);
       var has = id === 'all' ? Boolean(me.bundle && me.bundle.owned) : Boolean(c && c.access);
       b.dataset.has = has ? '1' : '';
-      b.firstChild.textContent = has ? (id === 'all' ? 'Your shop has every course ' : 'Open the course ') : 'Purchase ';
+      b.firstChild.textContent = has ? (id === 'all' ? 'Your shop has every course ' : 'Open the course ') : 'Start free ';
       b.classList.toggle('ghost', has && id === 'all');
       var tag = d.querySelector('[data-owned="' + id + '"]'); if (tag) tag.hidden = !has;
     });
