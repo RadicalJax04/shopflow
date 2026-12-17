@@ -14,9 +14,7 @@
 </script>
 </head>
 <body>
-<!-- Online course viewer (GitHub Pages build). The engine (app.js, app.css) is copied unchanged from shopcourse/web;
-     only the store differs: store-supabase.js instead of store-local.js. The course text is NOT in this site: it is
-     downloaded after sign-in from the private Supabase bucket. -->
+<!-- Online course viewer (GitHub Pages build), open to everyone: the course is content/<id>.json. -->
 <div class="shell">
   <aside class="side">
     <a class="brand" href="#home">Course</a>
@@ -31,14 +29,13 @@
     <div class="side-foot">
       <div class="overall"><span id="overall-text">0% complete</span><div class="bar"><span id="overall-bar"></span></div></div>
       <button id="theme-btn" class="ghost" type="button" aria-label="Switch between light and dark">Dark</button>
-      <p id="acct" class="small muted noprint" style="margin-top:10px;word-break:break-all" hidden>Signed in as <span id="acct-email"></span><br><a id="acct-site" href="../account.html">Back to Shopflow</a></p>
+      <p id="acct" class="small muted noprint" style="margin-top:10px;word-break:break-all" hidden>Your progress is saved in this browser.<br><a id="acct-site" href="../resources.html#courses">Back to Shopflow</a></p>
     </div>
   </aside>
   <main id="main"><p class="muted">Loading the course...</p></main>
 </div>
 <div id="toast" class="toast" role="status" hidden></div>
-<script src="../assets/sb-client.js"></script>
-<script src="store-supabase.js"></script>
+<script src="store-open.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

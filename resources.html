@@ -17,7 +17,6 @@
 <script src="assets/pages-api.js"></script>
 <script src="assets/site.js" defer></script>
 <script src="assets/shop.js" defer></script>
-<script src="assets/download.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -74,7 +73,7 @@
             <li>Each lesson opens with a real shop situation to think through</li>
             <li>Ends with a scored training record for each person, ready to print and file</li>
           </ul>
-          <button class="btn" type="button" data-open="get" data-go="course/index.html?c=basics" data-item="ISO 13485 Basics">Start the free course <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <a class="btn" href="course/index.html?c=basics">Start the free course <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
         <div class="feature-side" aria-label="Course modules">
           <div class="mod"><b>01</b><span>Why this shop has a quality system</span><i></i></div>
@@ -134,29 +133,28 @@
         <h2 id="courses-h">Go further, for the people whose job needs it.</h2>
         <p class="lead">Each course builds on ISO 13485 Basics and ends with a scored training record for every person who takes it.</p>
       </div>
-      <p class="acct-for" id="locked-note" hidden>Sign in to open <b></b>. It's free.</p>
       <div class="shopnote" data-rv>
         <b>Free for everyone on your floor.</b>
-        <span>Every course is free. Each person signs in with their own account, keeps their own progress and gets their own training record. Nothing to buy, now or later.</span>
+        <span>Every course is free and opens without an account. Your progress and training record are saved in the browser you use, so come back on the same device, and print your training record when you finish.</span>
       </div>
       <div class="res" style="margin-top:2rem">
         <article class="item paper" data-rv style="--i:0">
-          <div class="tags"><span class="tag">Course · 13 modules</span><span class="tag owned" data-owned="indepth" hidden>Your shop has this</span></div>
+          <div class="tags"><span class="tag">Course · 13 modules</span></div>
           <h3>ISO 13485 In Depth</h3>
           <p>For the person taking on quality work. How each part of the system runs and how to run it: nonconformance reports, corrective action, internal audits, calibration, suppliers and change control.</p>
-          <div class="ifoot"><span class="price">Free</span><button class="btn small" type="button" data-product="indepth" data-title="ISO 13485 In Depth">Start free </button></div>
+          <div class="ifoot"><span class="price">Free</span><a class="btn small" href="course/index.html?c=indepth">Start free</a></div>
         </article>
         <article class="item paper" data-rv style="--i:1">
-          <div class="tags"><span class="tag">Role course · 6 modules</span><span class="tag owned" data-owned="machinist" hidden>Your shop has this</span></div>
+          <div class="tags"><span class="tag">Role course · 6 modules</span></div>
           <h3>ISO 13485 for Machinists and Operators</h3>
           <p>For the people who set up and run machines. The job packet, the first piece, in-process checks, counts and shift handover, and what is yours to change at the control.</p>
-          <div class="ifoot"><span class="price">Free</span><button class="btn small" type="button" data-product="machinist" data-title="ISO 13485 for Machinists and Operators">Start free </button></div>
+          <div class="ifoot"><span class="price">Free</span><a class="btn small" href="course/index.html?c=machinist">Start free</a></div>
         </article>
         <article class="item paper" data-rv style="--i:2">
-          <div class="tags"><span class="tag">Role course · 6 modules</span><span class="tag owned" data-owned="inspector" hidden>Your shop has this</span></div>
+          <div class="tags"><span class="tag">Role course · 6 modules</span></div>
           <h3>ISO 13485 for Inspectors</h3>
           <p>For the people who inspect. Inspecting to the plan, measurements that hold up, accept, hold or reject, receiving inspection, and holding a decision under pressure.</p>
-          <div class="ifoot"><span class="price">Free</span><button class="btn small" type="button" data-product="inspector" data-title="ISO 13485 for Inspectors">Start free </button></div>
+          <div class="ifoot"><span class="price">Free</span><a class="btn small" href="course/index.html?c=inspector">Start free</a></div>
         </article>
       </div>
 
@@ -182,8 +180,7 @@
             <li>Reminders ahead of time, on a schedule you set</li>
             <li>Runs on your own computer, so your records never leave the building</li>
           </ul>
-          <button class="btn" type="button" data-open="cm-download" data-item="CertMinder">Download free <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-          <button class="more" type="button" id="dev-dl-open" style="background:none;border:0;padding:.6rem 0 0;cursor:pointer;display:block">Dev/tester download without account</button>
+          <button class="btn" type="button" id="cm-open">Download free <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </div>
         <div class="feature-side" aria-hidden="true">
           <div class="sp" style="border:0;background:none">
@@ -259,66 +256,29 @@
   </section>
 </main>
 
-<!-- download dialog: shown to signed-in visitors only (site.js sends everyone else to sign in first) -->
-<!-- CertMinder download: signed-in visitors pick their computer; the file comes from the private bucket -->
-<!-- TEMPORARY: developer/tester downloads with no account (Supabase function dev-download). Remove when downloads need an account again. -->
-<dialog id="dev-download" aria-labelledby="devdl-h">
-  <button class="x" type="button" aria-label="Close" data-devdl-close>×</button>
-  <div class="cmd">
-    <span class="tag">Dev / tester · version 1.0.2</span>
-    <h3 id="devdl-h">Dev/tester download without account</h3>
-    <p class="muted">For developers and testers only. No account needed. Pick the computer that will run CertMinder.</p>
-    <div class="cmd-list">
-      <button class="btn" type="button" data-devdl="CertMinder-1.0.2-Setup.exe">Windows <small>Windows 10 or 11 · double-click to install</small></button>
-      <button class="btn ghost" type="button" data-devdl="CertMinder-1.0.2-mac-apple-silicon.zip">Mac with Apple silicon <small>M1 or newer</small></button>
-      <button class="btn ghost" type="button" data-devdl="CertMinder-1.0.2-mac-intel.zip">Mac with Intel</button>
-      <button class="btn ghost" type="button" data-devdl="certminder_1.0.2_amd64.deb">Linux: Ubuntu or Mint <small>double-click to install</small></button>
-      <button class="btn ghost" type="button" data-devdl="CertMinder-1.0.2-linux.tar.gz">Linux: any other <small>unzip, then double-click Install CertMinder</small></button>
-    </div>
-    <p class="note" role="status" data-devdl-note></p>
-    <p class="muted"><a class="more" href="certminder/install-guide.html" target="_blank" rel="noopener">Read the install guide</a> &nbsp; <a class="more" href="#" data-devdl="SHA256SUMS.txt">File fingerprints</a></p>
-  </div>
-</dialog>
-<script>
-  (function () {
-    var FN = 'https://pcoyxeodmykbzfbtltcd.supabase.co/functions/v1/dev-download';
-    var dlg = document.getElementById('dev-download'), open = document.getElementById('dev-dl-open');
-    if (!dlg || !open) return;
-    var note = dlg.querySelector('[data-devdl-note]');
-    open.addEventListener('click', function () { note.textContent = ''; if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); });
-    dlg.querySelector('[data-devdl-close]').addEventListener('click', function () { dlg.close ? dlg.close() : dlg.removeAttribute('open'); });
-    Array.prototype.forEach.call(dlg.querySelectorAll('[data-devdl]'), function (b) {
-      b.addEventListener('click', function (e) {
-        e.preventDefault();
-        var file = b.getAttribute('data-devdl');
-        note.className = 'note'; note.textContent = 'Getting your download...';
-        fetch(FN + '?file=' + encodeURIComponent(file)).then(function (r) { return r.json(); }).then(function (d) {
-          if (!d.url) { note.className = 'note err'; note.textContent = d.error || 'That did not work. Try again.'; return; }
-          note.className = 'note live'; note.textContent = 'Your download of ' + file + ' has started.';
-          location.href = d.url;
-        }).catch(function () { note.className = 'note err'; note.textContent = 'The download service is not answering. Try again in a moment.'; });
-      });
-    });
-  })();
-</script>
-
 <dialog id="cm-download" aria-labelledby="cmd-h">
   <button class="x" type="button" aria-label="Close">×</button>
   <div class="cmd">
     <span class="tag">Free · version 1.0.2</span>
     <h3 id="cmd-h">Download CertMinder</h3>
-    <p class="muted">Signed in as <b data-me></b>. Pick the computer that will run CertMinder in your shop. Phones and other computers then open it over the shop Wi-Fi, so they need nothing installed.</p>
+    <p class="muted">No account needed. Pick the computer that will run CertMinder in your shop. Phones and other computers then open it over the shop Wi-Fi, so they need nothing installed.</p>
     <div class="cmd-list">
-      <button class="btn" type="button" data-dl="CertMinder-1.0.2-Setup.exe">Windows <small>Windows 10 or 11 · double-click to install</small></button>
-      <button class="btn ghost" type="button" data-dl="CertMinder-1.0.2-mac-apple-silicon.zip">Mac with Apple silicon <small>M1 or newer</small></button>
-      <button class="btn ghost" type="button" data-dl="CertMinder-1.0.2-mac-intel.zip">Mac with Intel</button>
-      <button class="btn ghost" type="button" data-dl="certminder_1.0.2_amd64.deb">Linux: Ubuntu or Mint <small>double-click to install</small></button>
-      <button class="btn ghost" type="button" data-dl="CertMinder-1.0.2-linux.tar.gz">Linux: any other <small>unzip, then double-click Install CertMinder</small></button>
+      <a class="btn" href="https://github.com/RadicalJax04/shopflow/releases/download/certminder-1.0.2/CertMinder-1.0.2-Setup.exe">Windows <small>Windows 10 or 11 · double-click to install</small></a>
+      <a class="btn ghost" href="https://github.com/RadicalJax04/shopflow/releases/download/certminder-1.0.2/CertMinder-1.0.2-mac-apple-silicon.zip">Mac with Apple silicon <small>M1 or newer</small></a>
+      <a class="btn ghost" href="https://github.com/RadicalJax04/shopflow/releases/download/certminder-1.0.2/CertMinder-1.0.2-mac-intel.zip">Mac with Intel</a>
+      <a class="btn ghost" href="https://github.com/RadicalJax04/shopflow/releases/download/certminder-1.0.2/certminder_1.0.2_amd64.deb">Linux: Ubuntu or Mint <small>double-click to install</small></a>
+      <a class="btn ghost" href="https://github.com/RadicalJax04/shopflow/releases/download/certminder-1.0.2/CertMinder-1.0.2-linux.tar.gz">Linux: any other <small>unzip, then double-click Install CertMinder</small></a>
     </div>
     <p class="note" role="status"></p>
-    <p class="muted"><a class="more" href="certminder/install-guide.html" target="_blank" rel="noopener">Read the install guide</a> &nbsp; <a class="more" href="certminder/quick-start.html" target="_blank" rel="noopener">Quick start</a> &nbsp; <a class="more" href="#" data-dl="SHA256SUMS.txt">File fingerprints</a></p>
+    <p class="muted"><a class="more" href="certminder/install-guide.html" target="_blank" rel="noopener">Read the install guide</a> &nbsp; <a class="more" href="certminder/quick-start.html" target="_blank" rel="noopener">Quick start</a> &nbsp; <a class="more" href="https://github.com/RadicalJax04/shopflow/releases/download/certminder-1.0.2/SHA256SUMS.txt">File fingerprints</a></p>
   </div>
 </dialog>
+<script>
+  document.getElementById('cm-open').addEventListener('click', function () {
+    var dlg = document.getElementById('cm-download');
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+  });
+</script>
 
 <dialog id="get" aria-labelledby="get-h">
   <button class="x" type="button" aria-label="Close">×</button>
