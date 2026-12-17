@@ -1,0 +1,68 @@
+CertMinder free-use licence
+For CertMinder 1.0.3 and later versions that come with this licence. 17 Dec 2026.
+
+Copyright (c) 2026 Shopflow. All rights reserved except as granted below.
+
+
+1. What you may do
+
+Shopflow grants your business a free, non-exclusive, non-transferable licence to:
+
+  a. install CertMinder on computers your business owns or controls,
+  b. use it to keep your own business's calibration, equipment and machine records,
+  c. let your own employees and contractors use it for that purpose,
+  d. make copies of the software only as needed to install, back up and restore it.
+
+You do not pay anything for this licence. It has no end date, needs no licence key and does
+not depend on having a Shopflow account. If you close your account, or Shopflow stops
+offering CertMinder, you may keep using the copy you have.
+
+
+2. What you may not do
+
+  a. Sell, rent, lease or lend CertMinder, or charge anyone for it.
+  b. Give, publish or pass copies of CertMinder to any other business or person outside
+     your business. Others can get it from Shopflow.
+  c. Offer CertMinder to others as a hosted or online service.
+  d. Remove or change Shopflow's name, this licence or the terms of use (TERMS.txt).
+  e. Change the software and pass on the changed version, or use parts of it in other
+     software that you give or sell to anyone.
+
+
+3. Your data
+
+The records you keep in CertMinder are yours. This licence gives Shopflow no rights to
+them, and CertMinder does not send them to Shopflow.
+
+
+4. Other software included
+
+The download includes the Node.js runtime, which CertMinder runs on. Node.js is made by
+others and comes under its own licence. That licence is the file called LICENSE in the
+"node" folder of the installed program.
+
+
+5. No warranty
+
+CertMinder is provided "as is", without any warranty of any kind. The terms of use
+(TERMS.txt) say more, including the limit on what Shopflow is responsible for, and that
+your business is responsible for validating CertMinder for its intended use under its own
+quality system.
+
+
+6. Ending
+
+This licence ends by itself if you break section 2 and do not put it right within 30 days
+of being told. When it ends, stop using CertMinder and delete your copies of the software.
+Your own records stay yours, and you may keep and export them.
+
+
+7. Changes
+
+Shopflow may use a different licence for later versions of CertMinder. The version you
+already have stays under the licence that came with it.
+
+
+8. The law that applies
+
+This licence is governed by the law of the State of Indiana, USA.

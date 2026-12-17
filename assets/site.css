@@ -359,7 +359,7 @@ dialog h3{font-size:1.5rem}
 .cta h2{font-size:clamp(2.2rem,4.6vw,4.6rem);max-width:22ch}
 .cta .lead{margin-inline:auto}
 .foot{border-top:1px solid var(--line);background:rgba(17,25,38,.6);padding:3.5rem 0 2.5rem}
-.foot-in{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:3rem}
+.foot-in{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:3rem}
 .foot h4{font:600 .72rem/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 1rem}
 .foot li{margin-bottom:.55rem}
 .foot a{text-decoration:none;color:var(--ink-2)}
@@ -555,3 +555,13 @@ body::after{display:none}
 .brand .wm svg.S{width:calc(var(--c)*.8571em);height:calc(var(--c)*1.1429em);vertical-align:calc(var(--c)*-.1429em);margin-right:.015em}
 .brand .wm svg.F{width:calc(var(--c)*.6429em);height:calc(var(--c)*1.3214em);vertical-align:calc(var(--c)*-.3214em);margin:0 -.005em 0 .03em}
 .brand .wm-low{color:#5CC8FF}
+
+/* contact: the phone number, in place of a form (17 Dec 2026) */
+.contact{display:flex;flex-direction:column;gap:1.2rem;align-items:flex-start;padding:clamp(1.5rem,4vw,2.6rem)}
+.contact-num{font:700 clamp(1.9rem,6.4vw,3.1rem)/1.05 var(--f-head);letter-spacing:-.01em;color:inherit;text-decoration:none;white-space:nowrap}
+.contact-num:hover,.contact-num:focus-visible{text-decoration:underline;text-underline-offset:.14em}
+.contact-acts{display:flex;flex-wrap:wrap;gap:.8rem}
+.tel{color:inherit;font-weight:700;white-space:nowrap}
+@media (min-width:40.01rem) and (max-width:62rem){.foot-in{grid-template-columns:1fr 1fr}}
+/* the hero rings are wider than a phone: keep them from stretching the page (it pushed dialogs off screen) */
+#main{overflow-x:clip}

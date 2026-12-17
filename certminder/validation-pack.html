@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CertMinder validation pack</title>
+<style>
+:root{color-scheme:dark;--ground:#111927;--bg:#151E2C;--panel:#1F2B3F;--line:rgba(255,255,255,.11);--line-2:rgba(255,255,255,.22);--ink:#EEF2F8;--ink-2:#C6CFDD;--muted:#98A6BB;--acc:#5CC8FF;--ok:#5ED9B7;--warn:#FFC46B;--stop:#FF8A7A;--r:.4rem;
+  --f-head:"Archivo","Segoe UI",system-ui,sans-serif;--f-body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 1rem/1.6 var(--f-body)}
+main{max-width:62rem;margin:0 auto;padding:2.5rem 1rem 4rem}
+h1,h2,h3{font-family:var(--f-head);font-weight:650;letter-spacing:-.015em;line-height:1.2;margin:0}
+h1{font-size:2rem}
+h2{font-size:1.3rem;margin-bottom:.75rem}
+h3{font-size:1.05rem;margin:1rem 0 .4rem}
+p{margin:0 0 .75rem}
+ul,ol{margin:0 0 .75rem;padding-left:1.3rem}
+li+li{margin-top:.3rem}
+a{color:var(--acc)}
+.eyebrow{font:600 .72rem/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-bottom:.6rem}
+.lead{color:var(--ink-2);font-size:1.08rem;max-width:68ch}
+.meta{display:flex;flex-wrap:wrap;gap:.3rem 1.5rem;color:var(--muted);font-size:.9rem;margin-top:1rem}
+.meta b{color:var(--ink)}
+.panel{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:calc(var(--r)*2);padding:1.25rem 1.35rem;margin-top:1.5rem}
+.panel::before{content:"";position:absolute;left:-1px;top:-1px;width:1.6rem;height:1.6rem;border-top:2px solid var(--acc);border-left:2px solid var(--acc);border-top-left-radius:calc(var(--r)*2)}
+.note{border:1px solid rgba(255,196,107,.45);border-left:4px solid var(--warn);background:rgba(255,196,107,.1);border-radius:var(--r);padding:.8rem 1rem;margin:.75rem 0}
+.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;vertical-align:top;padding:.55rem .7rem;border-bottom:1px solid var(--line)}
+thead th{font:600 .7rem/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+td.n{font-family:var(--f-mono);color:var(--muted);white-space:nowrap}
+.tag{display:inline-block;padding:.1rem .55rem;border-radius:999px;font:600 .78rem/1.4 var(--f-body);white-space:nowrap;border:1px solid}
+.tag.hi{color:var(--stop);border-color:rgba(255,138,122,.5);background:rgba(255,138,122,.12)}
+.tag.lo{color:var(--ok);border-color:rgba(94,217,183,.45);background:rgba(94,217,183,.1)}
+.box{display:inline-block;width:1.1rem;height:1.1rem;border:1.5px solid var(--line-2);border-radius:3px;vertical-align:-.2rem}
+.line{display:block;border-bottom:1px solid var(--line-2);min-width:8rem;height:1.4rem}
+.sign{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem 2rem;margin-top:1rem}
+.sign div{font-size:.85rem;color:var(--muted)}
+code,.mono{font-family:var(--f-mono);font-size:.9em}
+code{background:var(--bg);border:1px solid var(--line);border-radius:.25rem;padding:.05rem .35rem}
+.toc{columns:2;column-gap:2rem;padding-left:1.2rem}
+@media (max-width:640px){.toc{columns:1}.sign{grid-template-columns:1fr}
+  .wrap table,.wrap tbody,.wrap tr,.wrap td{display:block;width:100%}
+  .wrap thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+  .wrap tr{border:1px solid var(--line);border-radius:var(--r);margin-bottom:.6rem;padding:.3rem 0}
+  .wrap td{border:0;padding:.3rem .8rem}
+  .wrap td[data-label]::before{content:attr(data-label);display:block;font:600 .66rem/1.6 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}}
+@media print{
+  :root{color-scheme:light;--ground:#fff;--panel:#fff;--bg:#fff;--ink:#000;--ink-2:#222;--muted:#444;--line:#bbb;--line-2:#777;--acc:#000}
+  @page{margin:16mm}
+  html{background:#fff}
+  body{font-size:10.5pt}
+  main{padding:0;max-width:none}
+  .panel{border-color:#999;break-inside:avoid-page;padding:.8rem 1rem}
+  .panel::before{display:none}
+  .panel.long{break-inside:auto}
+  tr{break-inside:avoid}
+  .tag.hi,.tag.lo{color:#000;background:#fff;border-color:#666}
+  .note{background:#fff;border-color:#666}
+  .pb{break-before:page}
+  a{color:#000;text-decoration:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<p class="eyebrow">CertMinder · validation pack</p>
+<h1>Validating CertMinder in your shop</h1>
+<p class="lead">CertMinder holds calibration and maintenance records that your quality system relies on. Before you rely on it, your shop checks that it does what you need, on your own computer, and signs to say so. This pack gives you what you need to do that. Print it, work through it, keep the signed copy with your quality records.</p>
+<div class="meta"><span>Software <b>CertMinder 1.0.3</b></span><span>Pack written <b>9 Dec 2026</b>, updated <b>17 Dec 2026</b></span><span>Pages <b>print on A4 or Letter</b></span></div>
+
+<div class="note"><strong>Who owns the validation.</strong> Your shop does. CertMinder does not make a shop meet ISO 13485 or any other standard, and nobody can validate it for you. This pack is a starting point: change the intended use, add steps for the way you work, and record what you did. If your procedures need more evidence than this pack gives, add it.</div>
+
+<div class="panel">
+<h2>Contents</h2>
+<ol class="toc">
+<li><a href="#use">Intended use</a></li>
+<li><a href="#risk">The app's functions and their risk</a></li>
+<li><a href="#tests">The automated tests</a></li>
+<li><a href="#install">Installation check</a></li>
+<li><a href="#accept">Acceptance script</a></li>
+<li><a href="#signoff">Sign-off</a></li>
+<li><a href="#not">What the software does not do</a></li>
+<li><a href="#change">When to check again</a></li>
+</ol>
+</div>
+
+<div class="panel" id="use">
+<h2>1. Intended use</h2>
+<p>CertMinder is used by <span class="line" style="display:inline-block;min-width:14rem"></span> (shop name) to:</p>
+<ul>
+<li>keep the register of measuring equipment and production machines, with owner, location, interval and calibration source;</li>
+<li>record each calibration with its certificate, the review of the certificate, and the result found and left;</li>
+<li>work out from those records whether each item may be used today, and show that on a phone when the item's label is scanned;</li>
+<li>log which item was used on which job, quick checks before use, and reports of damage;</li>
+<li>open and record the look-back when an item is found out of tolerance or damaged, with a decision on every affected job;</li>
+<li>plan lab runs, remind owners before due dates, and keep machine maintenance and crash records;</li>
+<li>answer questions about past status, and keep a history of every change that cannot be edited.</li>
+</ul>
+<p>It runs on one computer in the shop. Other computers and phones on the shop's own network open it in a browser. It keeps its database in a data folder on that computer, outside the program folder, writes a second copy of every record to a records folder of spreadsheets (by default in the Documents folder), and uses no outside service.</p>
+<p><strong>Users:</strong> floor staff (scan, log use, quick check, report), leads (as floor, plus own items and hand them to the lab), and the quality manager (review certificates, decide look-backs, grant extensions, change intervals, retire items, change settings and people). Each person signs in with their own name and PIN.</p>
+<p><strong>Out of scope for this use:</strong> <span class="line" style="display:inline-block;min-width:18rem"></span></p>
+</div>
+
+<div class="panel long pb" id="risk">
+<h2>2. The app's functions and their risk</h2>
+<p>A function is marked <span class="tag hi">High risk</span> when a fault in it could let an out-of-date or faulty item be used on product without anyone noticing, or could lose or change a quality record. Those functions get automated tests and a step in the acceptance script. The others are marked <span class="tag lo">Lower risk</span> with the reason.</p>
+<div class="wrap"><table>
+<thead><tr><th>Function</th><th>Risk</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td data-label="Function">Status worked out from the records (in service, due soon, overdue, out, quarantined, awaiting, reference only, retired)</td><td data-label="Risk"><span class="tag hi">High risk</span></td><td data-label="Why">Every "OK to use" on the floor comes from this; a wrong status puts a bad gauge on parts.</td></tr>
+<tr><td data-label="Function">Nothing can set "in service" except a reviewed, passed calibration</td><td data-label="Risk"><span class="tag hi">High risk</span></td><td data-label="Why">If status could be typed, the scan would be only as good as the last person's guess. The one exception, a machine that needs no calibration, is put in use only by the quality manager with a PIN and a reason, is never offered as a gauge for accepting parts, and anything ever entered as a gauge can never become one.</td></tr>
+<tr><td data-label="Function">Records check: every item's status worked out again from its records (at start, every 10 minutes, daily and on request); missing database guards, deleted history and changed certificate files reported</td><td data-label="Risk"><span class="tag hi">High risk</span></td><td data-label="Why">Someone with access to the data folder could write a status into the database with another program. An item whose status does not match its records is shown as "Do not use" everywhere until the quality manager has put it right and resolved the warning with a PIN and a reason.</td></tr>
+<tr><td data-label="Function">One CertMinder per data folder; an emptied database is not started as a new shop; first set-up only on the computer itself</td><td data-label="Risk"><span class="tag hi">High risk</span></td><td data-label="Why">Two copies writing at once, or a stranger setting up an emptied install as its quality manager, would corrupt or take over the records.</td></tr>
+<tr><td data-label="Function">Certificate review: the six questions and the three outcomes</td><td data-label="Risk"><span class="tag hi">High risk</span></td><td data-label="Why">Decides whether an item goes back into service, is quarantined, or opens a look-back.</td></tr>
+<tr><td data-label="Function">In-house calibration refused when the reference standard was out of date</td><td data-label="Risk"><span class="tag hi">High risk</span></td><td data-label="Why">An out-of-date standard makes the calibration worthless while the record says it passed.</td></tr>
+<tr><td data-label="Function">Extensions: one per cycle, quality manager only, with a reason</td><td data-label="Risk"><span class="tag hi">High risk</span></td><td data-label="Why">It moves the date an item stops being usable.</td></tr>
+<tr><td data-label="Function">Changing an interval: the next due date is counted again from the last calibration as soon as it is saved (Change interval and the Edit form)</td><td data-label="Risk"><span class="tag hi">High risk</span></td><td data-label="Why">It moves the date an item stops being usable, earlier or later. The dialog shows the due date before and after, and says when the item will be overdue or due soon as soon as you save. Items not in service keep their dates: the new interval counts from the next calibration. An item on an extension gets the earlier of the two dates: a new interval that gives an earlier date ends the extension; one that gives a later date leaves the extension as granted. An interval change never gives a date past an extension already granted that cycle, even one an earlier change ended.</td></tr>
+<tr><td data-label="Function">Blocking (or warning) use of an item that must not be used</td><td data-label="Risk"><span class="tag hi">High risk</span></td><td data-label="Why">The last barrier between an overdue or quarantined gauge and a job. On "warn", a use logged anyway joins the item's open look-back and stays on Home and the weekly summary until the quality manager reviews it; a retired item is never logged.</td></tr>
+<tr><td data-label="Function">Quick check pass or fail, and quarantine on a fail</td><td data-label="Risk"><span class="tag hi">High risk</span></td><td data-label="Why">A wrong pass hides a faulty gauge; a passed check also shortens future look-backs.</td></tr>
+<tr><td data-label="Function">"Something's wrong with it": quarantine at once and open a look-back</td><td data-label="Risk"><span class="tag hi">High risk</span></td><td data-label="Why">A dropped gauge left in service is exactly the failure this tool exists to stop.</td></tr>
+<tr><td data-label="Function">Look-back window and the list of jobs in it</td><td data-label="Risk"><span class="tag hi">High risk</span></td><td data-label="Why">A job missing from the list is a job nobody re-checks. The window starts at the last calibration left in tolerance before the day of the failure; a quick check made just before a report, or a calibration on the same day, never shortens it. The quality manager can widen a window, never narrow it. A reference standard's look-back also lists the in-house calibrations made with it.</td></tr>
+<tr><td data-label="Function">Look-back cannot close until every job has a decision and a name</td><td data-label="Risk"><span class="tag hi">High risk</span></td><td data-label="Why">An open question about shipped product must not disappear quietly.</td></tr>
+<tr><td data-label="Function">Unchangeable history: no record deleted, reviewed records fixed, every change kept with who and when</td><td data-label="Risk"><span class="tag hi">High risk</span></td><td data-label="Why">Quality records must not change without trace.</td></tr>
+<tr><td data-label="Function">Sign-in, roles, and PIN for reserved acts</td><td data-label="Risk"><span class="tag hi">High risk</span></td><td data-label="Why">Reserved decisions must be made, and be seen to be made, by the quality manager.</td></tr>
+<tr><td data-label="Function">Audit lookup: status on a past day and the calibration that covered it</td><td data-label="Risk"><span class="tag hi">High risk</span></td><td data-label="Why">Its answer is shown to auditors as evidence; a wrong answer is a wrong record. For a gauge stationed at a machine, the jobs run on that machine while it was stationed there are listed as its use, each marked "Ran on (machine), where (gauge) was stationed".</td></tr>
+<tr><td data-label="Function">Settings (due soon days, block or warn, interval limits)</td><td data-label="Risk"><span class="tag hi">High risk</span></td><td data-label="Why">They change how the high-risk rules above behave. Every change is kept in the history.</td></tr>
+<tr><td data-label="Function">Daily backup and export of everything</td><td data-label="Risk"><span class="tag hi">High risk</span></td><td data-label="Why">Without a working backup, a failed disk loses every record. "Back up now" always makes a fresh copy. Backups hold no PINs; restoring is done with <code>tools/restore-backup.js</code> or, from the records folder, <code>tools/restore-from-records.js</code> (README "Restoring"), and everyone then gets a new PIN.</td></tr>
+<tr><td data-label="Function">Certificate files: attached by the quality manager only, checked as whole files, fingerprinted; the same file used again needs a written reason</td><td data-label="Risk"><span class="tag hi">High risk</span></td><td data-label="Why">A fake or re-used certificate would put an item in service on paper that does not cover it. A file changed in the data folder afterwards is not shown and is reported by the records check.</td></tr>
+<tr><td data-label="Function">Records folder (outside copy): every record also written, as it is made, to plain files outside the data folder (journal with a sha256 chain, Excel logs, filled-in forms, certificate copies, register); check and rebuild from the database</td><td data-label="Risk"><span class="tag hi">High risk</span></td><td data-label="Why">It is the shop's records if the app or its database is lost. A copy that silently stops, skips or changes entries would fail exactly when it is needed: the app warns on Home when it is behind, catches up in order, and "Check the outside copy" lists anything missing, extra or changed. A new shop's folder is made at set-up in the Documents folder, outside the program folder, so removing the program never removes it. The "Where your records are kept" screen right after set-up shows it and the database, and lets the quality manager choose another folder with a PIN.</td></tr>
+<tr><td data-label="Function">Updating to a new version: the database is copied to the backups folder before a new version opens it, and a database last opened by a newer version is refused</td><td data-label="Risk"><span class="tag hi">High risk</span></td><td data-label="Why">An update that damaged the database without a copy taken first would lose records. The copy (<code>certminder-before-update-...</code>) is never deleted. The data folder is outside the program folder, so installing over the old version or uninstalling leaves it as it was.</td></tr>
+<tr><td data-label="Function">Importing the register from a spreadsheet</td><td data-label="Risk"><span class="tag lo">Lower risk</span></td><td data-label="Why">Imported items start as awaiting first calibration; nothing becomes usable until a calibration is reviewed.</td></tr>
+<tr><td data-label="Function">Interval suggestions</td><td data-label="Risk"><span class="tag lo">Lower risk</span></td><td data-label="Why">The app only suggests; the quality manager decides and records the reason.</td></tr>
+<tr><td data-label="Function">Reminders and the weekly summary</td><td data-label="Risk"><span class="tag lo">Lower risk</span></td><td data-label="Why">A missed reminder does not make an item usable: it still turns overdue and is blocked. A reminder stays on Home from the day it is due until the item is on a lab run.</td></tr>
+<tr><td data-label="Function">Lab runs and packing lists</td><td data-label="Risk"><span class="tag lo">Lower risk</span></td><td data-label="Why">Planning aid; items on a run are out and unusable either way.</td></tr>
+<tr><td data-label="Function">Lab accreditation dates and warnings</td><td data-label="Risk"><span class="tag lo">Lower risk</span></td><td data-label="Why">A lapsed accreditation is a warning the reviewer must acknowledge. A lab that is not on the approved list cannot return an item to service: approve the lab first.</td></tr>
+<tr><td data-label="Function">QR labels</td><td data-label="Risk"><span class="tag lo">Lower risk</span></td><td data-label="Why">The scan shows the live record and the item ID in large text, so a wrong label is seen at once.</td></tr>
+<tr><td data-label="Function">Connect phones page, and the warning when this computer's network address no longer matches the address on the labels</td><td data-label="Risk"><span class="tag lo">Lower risk</span></td><td data-label="Why">A wrong or changed address stops labels opening, which is seen at once on the floor. It cannot make an item usable. Saving a new label address needs the quality manager's PIN and is kept in the history.</td></tr>
+<tr><td data-label="Function">Machine maintenance tasks and sign-off</td><td data-label="Risk"><span class="tag lo">Lower risk</span></td><td data-label="Why">A record of work done; crash and repair events that may affect parts go through the look-back, which is high risk.</td></tr>
+<tr><td data-label="Function">Item timeline, register spreadsheet and print, change log screens</td><td data-label="Risk"><span class="tag lo">Lower risk</span></td><td data-label="Why">Views of records that are held and protected elsewhere; they change nothing.</td></tr>
+</tbody></table></div>
+<p style="margin-top:.75rem">Your shop may judge differently. Change a rating if your use is different, and say why: <span class="line" style="display:inline-block;min-width:16rem"></span></p>
+</div>
+
+<div class="panel pb" id="tests">
+<h2>3. The automated tests</h2>
+<p>CertMinder comes with automated tests that start the app with a temporary empty data folder, put records in, and check the results. They never touch your real data and need no internet.</p>
+<div class="note"><strong>Not in the download.</strong> The installed CertMinder 1.0.3 does not include the test files, and it brings its own Node, so there is no <code>node</code> command to type. To run the tests, you need the CertMinder test folder for the same version from Shopflow, and a computer with Node 24 or later. Until you have it, write "not run" in the table below with the reason, and rely on the acceptance script in section 5.</div>
+<h3>How to run them</h3>
+<ol>
+<li>On the CertMinder computer, open a terminal in the <code>app</code> folder.</li>
+<li>Check Node is version 24 or later: <code>node --version</code>.</li>
+<li>Run <code>node --test</code>. It takes a few seconds.</li>
+<li>The last lines show how many tests ran, how many passed and how many failed. Every test must pass. Print or save the output with this pack.</li>
+</ol>
+<h3>What they cover</h3>
+<ul>
+<li><strong>Status rules:</strong> each of the statuses, due soon and overdue happening by date alone, extensions, and that no route can set "in service".</li>
+<li><strong>Permissions:</strong> reserved acts refused for floor and lead, refused without the quality manager's PIN, and the brakes on wrong PINs (the guessing device is slowed down more with each wrong PIN; a person's name is locked only for new devices after many wrong PINs, never for a device they have signed in on before).</li>
+<li><strong>Unchangeable history:</strong> the database refuses to edit or delete history, reviewed calibrations, logged uses, quick checks, problem reports, closed look-backs and decided look-back lines.</li>
+<li><strong>Each part's main path:</strong> the register and import, floor scan and check-out with block or warn, quick checks and reports, the calibration review and its three outcomes, look-backs and their close rule, lab runs and reminders, machines.</li>
+<li><strong>Audit lookup:</strong> the status on a past day worked out from the records as they stood then, including a day before the item was added, a day before its first calibration, a day just past due, the day an extension was granted, a day inside an extension, a day it was sent to the lab, a day at the lab after the calibration date but before review, a day in quarantine, and today matching the live status.</li>
+<li><strong>Exports:</strong> the register spreadsheet (encoding, quoting, dates) and the change log filters.</li>
+</ul>
+<h3>How to read the result</h3>
+<p>The last lines of the output are a short summary. Copy three of them into the table below:</p>
+<ul>
+<li><code>tests</code> followed by a number (the line starts with <code>ℹ</code> or <code>#</code>, depending on the terminal): how many tests ran.</li>
+<li><code>pass</code> followed by a number: how many passed. It must equal the number of tests.</li>
+<li><code>fail</code> followed by a number: how many failed. It must be <strong>0</strong>. If it is not, do not rely on the app; keep the output and call or text Shopflow at (260) 620-6431.</li>
+</ul>
+<p>The number of tests grows as CertMinder is updated, so this pack does not print a number to compare against: what matters is that every test that ran passed. Record the date, the computer and the Node version with the numbers, so a later run can be compared with yours.</p>
+<p>There is also a walk-through in a real browser, <code>node test/e2e.js</code>, for the supplier's own checks, and a second one for the screen fixes (out-of-date screens, printing, phone layout), <code>node test/fix-b-e2e.js</code>. They need Google Chrome or Chromium on the computer; the last line of each says how many steps passed and failed. They are optional for the shop.</p>
+<div class="wrap"><table>
+<thead><tr><th>Date</th><th>Computer</th><th>Node version</th><th>Tests</th><th>Passed</th><th>Failed</th><th>Run by</th></tr></thead>
+<tbody>
+<tr><td data-label="Date"><span class="line"></span></td><td data-label="Computer"><span class="line"></span></td><td data-label="Node version"><span class="line"></span></td><td data-label="Tests"><span class="line"></span></td><td data-label="Passed"><span class="line"></span></td><td data-label="Failed"><span class="line"></span></td><td data-label="Run by"><span class="line"></span></td></tr>
+</tbody></table></div>
+</div>
+
+<div class="panel" id="install">
+<h2>4. Installation check</h2>
+<div class="wrap"><table>
+<thead><tr><th>Check</th><th>Expected</th><th>Done</th></tr></thead>
+<tbody>
+<tr><td data-label="Check">Computer clock and date</td><td data-label="Expected">Correct date, time and time zone. Due dates and history times come from this clock.</td><td data-label="Done"><span class="box"></span></td></tr>
+<tr><td data-label="Check">Version</td><td data-label="Expected">The download was <code>CertMinder-1.0.3-...</code>. On the CertMinder computer, <code>http://127.0.0.1:8560/api/boot</code> opened in a browser shows <code>"version":"1.0.3"</code>.</td><td data-label="Done"><span class="box"></span></td></tr>
+<tr><td data-label="Check">Install</td><td data-label="Expected">Installed as in the install guide (<code>docs/install-guide.html</code>). The office page opens at <code>http://127.0.0.1:8560/office/</code> with no error.</td><td data-label="Done"><span class="box"></span></td></tr>
+<tr><td data-label="Check">Data folder</td><td data-label="Expected">Outside the program folder. By default Windows <code>%LOCALAPPDATA%\CertMinder\data</code>, Mac <code>~/Library/Application Support/CertMinder/data</code>, Linux <code>~/.local/share/certminder/data</code>. Backups and export shows the exact path. Write it down: <span class="line" style="display:inline-block;min-width:12rem"></span>. It is on a disk that is itself backed up, or the backups are copied off weekly.</td><td data-label="Done"><span class="box"></span></td></tr>
+<tr><td data-label="Check">Records folder</td><td data-label="Expected">Shown on "Where your records are kept" after set-up and on Backups and export, "Outside record copy". By default <code>CertMinder Records (shop name)</code> in the Documents folder. Write it down: <span class="line" style="display:inline-block;min-width:12rem"></span></td><td data-label="Done"><span class="box"></span></td></tr>
+<tr><td data-label="Check">Starts by itself</td><td data-label="Expected">After a restart of the computer and signing in, CertMinder is running again without anyone opening it, so the daily backup keeps happening.</td><td data-label="Done"><span class="box"></span></td></tr>
+<tr><td data-label="Check">No internet needed</td><td data-label="Expected">With the internet unplugged, the office and floor screens still load and work.</td><td data-label="Done"><span class="box"></span></td></tr>
+<tr><td data-label="Check">Phones</td><td data-label="Expected">Connect phones says "The labels match this computer". A phone on the shop network opens the floor page from the QR code on that page, and a printed label opens its item.</td><td data-label="Done"><span class="box"></span></td></tr>
+<tr><td data-label="Check">Tests</td><td data-label="Expected">Section 3 run and recorded with every test passed.</td><td data-label="Done"><span class="box"></span></td></tr>
+</tbody></table></div>
+</div>
+
+<div class="panel long pb" id="accept">
+<h2>5. Acceptance script</h2>
+<p>Run this on your own setup, as it will be used, with a few test items you create for the purpose (for example IDs starting <code>VAL-</code>). Use real people's accounts where a step names a role. Retire the test items at the end; their history stays, which is itself evidence. Write what you saw in "Actual" when it differs from what was expected.</p>
+<div class="wrap"><table>
+<thead><tr><th>No.</th><th>Step</th><th>Expected result</th><th>Pass</th><th>Actual / initials</th></tr></thead>
+<tbody>
+<tr><td class="n">1</td><td data-label="Step">The quality manager opens Settings and enters your procedure's values: reminder days, due soon days, block or warn, interval limits, the app's address for labels (Connect phones can save the address it finds).</td><td data-label="Expected">Asked for the PIN; saved; each change appears under "Changes to settings" with your name and the time.</td><td data-label="Pass"><span class="box"></span></td><td data-label="Actual"><span class="line"></span></td></tr>
+<tr><td class="n">2</td><td data-label="Step">Add a gauge VAL-1 with a 365-day interval.</td><td data-label="Expected">It shows "Awaiting first calibration". Adding a second item with the same ID is refused.</td><td data-label="Pass"><span class="box"></span></td><td data-label="Actual"><span class="line"></span></td></tr>
+<tr><td class="n">3</td><td data-label="Step">Print its label and scan it with a phone, not signed in.</td><td data-label="Expected">The phone shows VAL-1 and "Do not use: awaiting first calibration".</td><td data-label="Pass"><span class="box"></span></td><td data-label="Actual"><span class="line"></span></td></tr>
+<tr><td class="n">4</td><td data-label="Step">As a floor user, try to log VAL-1 on job 9001.</td><td data-label="Expected">Blocked with the reason on screen (or warned, if Settings says warn).</td><td data-label="Pass"><span class="box"></span></td><td data-label="Actual"><span class="line"></span></td></tr>
+<tr><td class="n">5</td><td data-label="Step">As a lead, try to review a certificate or change a setting.</td><td data-label="Expected">Refused: only the quality manager can do this.</td><td data-label="Pass"><span class="box"></span></td><td data-label="Actual"><span class="line"></span></td></tr>
+<tr><td class="n">6</td><td data-label="Step">The quality manager records a calibration of VAL-1 with a certificate attached, but leaves one of the six questions unanswered.</td><td data-label="Expected">It cannot go back into service until all six are answered.</td><td data-label="Pass"><span class="box"></span></td><td data-label="Actual"><span class="line"></span></td></tr>
+<tr><td class="n">7</td><td data-label="Step">Answer all six: right item, lab approved, traceable, found in tolerance, left in tolerance, calibration date today.</td><td data-label="Expected">VAL-1 is in service; next due date is the calibration date plus 365 days. The scan reads "OK to use, due …".</td><td data-label="Pass"><span class="box"></span></td><td data-label="Actual"><span class="line"></span></td></tr>
+<tr><td class="n">8</td><td data-label="Step">As a floor user, scan VAL-1 and log it on job 9001.</td><td data-label="Expected">Logged in a few seconds. The item's Timeline shows "Used on job 9001 by …".</td><td data-label="Pass"><span class="box"></span></td><td data-label="Actual"><span class="line"></span></td></tr>
+<tr><td class="n">9</td><td data-label="Step">On the phone, tap "Something's wrong with it", choose dropped, add a note, submit.</td><td data-label="Expected">VAL-1 is quarantined at once; a look-back opens listing job 9001; the home screen shows it open.</td><td data-label="Pass"><span class="box"></span></td><td data-label="Actual"><span class="line"></span></td></tr>
+<tr><td class="n">10</td><td data-label="Step">Try to close the look-back before deciding job 9001. Then decide it (for example "re-inspect" with a reason) and close it.</td><td data-label="Expected">Closing is refused while the job is undecided; after the decision it closes, showing who decided and when.</td><td data-label="Pass"><span class="box"></span></td><td data-label="Actual"><span class="line"></span></td></tr>
+<tr><td class="n">11</td><td data-label="Step">Add gauge VAL-2 and use it as the reference standard for an in-house calibration of another test item, while VAL-2 is not in date.</td><td data-label="Expected">The in-house calibration is refused because the reference standard was not in date.</td><td data-label="Pass"><span class="box"></span></td><td data-label="Actual"><span class="line"></span></td></tr>
+<tr><td class="n">12</td><td data-label="Step">For an in-service test item due within a few days, grant an extension with a reason. Try to grant a second one in the same cycle.</td><td data-label="Expected">The first is accepted and shown on the scan ("Extended to … by …"); the second is refused.</td><td data-label="Pass"><span class="box"></span></td><td data-label="Actual"><span class="line"></span></td></tr>
+<tr><td class="n">12a</td><td data-label="Step">Add gauge VAL-3 with a 365-day interval and record a calibration dated 200 days ago. Open Change interval and type 180 days, but do not save yet. Then save it with a reason.</td><td data-label="Expected">Before saving, the dialog shows the next due date now and after, and says VAL-3 will be overdue as soon as you save. After saving, VAL-3 is overdue, the scan says "Do not use", and its Timeline says the next due date moved, from which date to which, and why.</td><td data-label="Pass"><span class="box"></span></td><td data-label="Actual"><span class="line"></span></td></tr>
+<tr><td class="n">13</td><td data-label="Step">Open Audit lookup. Ask for VAL-1 on yesterday's date, then on today's date.</td><td data-label="Expected">Yesterday: "awaiting first calibration" (or not yet in the register). Today: quarantined, with the calibration from step 7, its certificate link and reviewer, and job 9001 under the uses that day.</td><td data-label="Pass"><span class="box"></span></td><td data-label="Actual"><span class="line"></span></td></tr>
+<tr><td class="n">13a</td><td data-label="Step">Station an in-service test gauge at a machine (Edit, "Stationed at"). On the floor, scan the machine's label and log job 9002 with "Running a job on it", without scanning the gauge. Open Audit lookup for the gauge on today's date.</td><td data-label="Expected">The answer says the gauge was stationed at the machine that day, and job 9002 is listed under "Jobs run on (machine), where (gauge) was stationed".</td><td data-label="Pass"><span class="box"></span></td><td data-label="Actual"><span class="line"></span></td></tr>
+<tr><td class="n">13b</td><td data-label="Step">Send the gauge stationed in step 13a to the lab (a lab run). On the floor, scan the machine's label and try to log job 9003 without saying anything about the gauge. Then log it again, typing another in-service gauge as the gauge used instead. Open Audit lookup for the stationed gauge on today's date.</td><td data-label="Expected">The first try is refused: the screen asks which gauge was used instead of the stationed gauge, or why this job does not need one, and nothing is filled in for you. The second is logged, and the gauge used instead gets its own use on job 9003. The lookup does not count job 9003 as a use of the stationed gauge: it lists it as run while the gauge was away, with the gauge used instead.</td><td data-label="Pass"><span class="box"></span></td><td data-label="Actual"><span class="line"></span></td></tr>
+<tr><td class="n">14</td><td data-label="Step">Open the Change log, search for VAL-1. Note the fingerprint shown at the bottom.</td><td data-label="Expected">Every step above for VAL-1 is listed with who and when. There is no way on any screen to edit or remove an entry.</td><td data-label="Pass"><span class="box"></span></td><td data-label="Actual">Fingerprint: <span class="line"></span></td></tr>
+<tr><td class="n">15</td><td data-label="Step">Register export: download the spreadsheet and open it in Excel; print the register page.</td><td data-label="Expected">Excel opens it with no garbled characters, one row per item, dates as YYYY-MM-DD, VAL-1 present. The print shows the shop name and today's date.</td><td data-label="Pass"><span class="box"></span></td><td data-label="Actual"><span class="line"></span></td></tr>
+<tr><td class="n">16</td><td data-label="Step">Backups and export: press "Back up now", then "Export everything". Copy the newest backup file to another computer and restore it there: <code>node tools/restore-backup.js --backup &lt;file&gt; --data ./data-restored --qm "&lt;your name&gt;" --pin &lt;a new PIN&gt;</code>, then start CertMinder with <code>CERTMINDER_DATA=./data-restored</code> and sign in with that new PIN. On an installed CertMinder there is no <code>node</code> command: whoever does this runs the tool from the program folder with the Node that comes with CertMinder (program folders are in the install guide, "Where your data and records are").</td><td data-label="Expected">"Back up now" says "Backed up now" with the size and the number of items, and the list shows today's file. The export downloads. On the other computer the records, including VAL-1, are all there; the old PINs do not work there (backups hold no PINs).</td><td data-label="Pass"><span class="box"></span></td><td data-label="Actual"><span class="line"></span></td></tr>
+<tr><td class="n">17</td><td data-label="Step">A day later, with nobody touching anything, open the Change log again and compare the fingerprint "up to" the same entry as in step 14.</td><td data-label="Expected">The fingerprint for the same entries is unchanged.</td><td data-label="Pass"><span class="box"></span></td><td data-label="Actual"><span class="line"></span></td></tr>
+<tr><td class="n">18</td><td data-label="Step">Retire the test items with a reason.</td><td data-label="Expected">They show as retired; their history is still there.</td><td data-label="Pass"><span class="box"></span></td><td data-label="Actual"><span class="line"></span></td></tr>
+</tbody></table></div>
+<p style="margin-top:.75rem">Steps added by the shop for its own way of working:</p>
+<p><span class="line"></span><span class="line" style="margin-top:.6rem"></span></p>
+</div>
+
+<div class="panel" id="signoff">
+<h2>6. Sign-off</h2>
+<p>We ran the installation check, the automated tests and the acceptance script above on our own setup. Any step that did not give the expected result is recorded above with what was done about it. On that basis CertMinder is accepted for the intended use in section 1.</p>
+<div class="sign">
+<div>Shop<span class="line"></span></div>
+<div>Software version and data folder<span class="line"></span></div>
+<div>Tested by (name)<span class="line"></span></div>
+<div>Signature and date<span class="line"></span></div>
+<div>Approved by, quality manager (name)<span class="line"></span></div>
+<div>Signature and date<span class="line"></span></div>
+<div>Deviations or open points<span class="line"></span></div>
+<div>Next check due<span class="line"></span></div>
+</div>
+</div>
+
+<div class="panel" id="not">
+<h2>7. What the software does not do</h2>
+<ul>
+<li>It does not make your shop meet ISO 13485 or any other standard. Your procedures, your people and your records do that; CertMinder is one tool in that system.</li>
+<li>It does not judge whether a calibration is technically adequate. A person reads the certificate and answers the six questions.</li>
+<li>It does not read certificates by itself, and it does not check that the attached file is the right certificate.</li>
+<li>It does not choose your intervals, reminder days or tolerances. It uses the values you enter, and only suggests interval changes.</li>
+<li>It does not know about uses nobody logged. The look-back lists the jobs logged or run on the machine where the gauge was stationed; jobs from travelers must be added by hand.</li>
+<li>It does not send email reminders in this version. Reminders show on screen and in the printable weekly summary.</li>
+<li>It does not connect to your job system, ERP or document system. Job numbers are typed.</li>
+<li>It has not been assessed against any electronic signature regulation. A PIN confirms that a signed-in person did a reserved act; your shop decides whether that is enough for your records.</li>
+<li>It cannot stop someone with access to the computer from deleting or replacing the data folder. Protect the computer, keep backups off it, and use the change log fingerprint to show the history is intact.</li>
+<li>It trusts the computer's clock. A wrong clock gives wrong due dates and wrong times in the history.</li>
+<li>It runs on one computer for one site. It does not synchronise between sites.</li>
+</ul>
+</div>
+
+<div class="panel" id="change">
+<h2>8. When to check again</h2>
+<ul>
+<li>After any update to CertMinder: run the automated tests and the acceptance steps that touch what changed, and record it. Before the new version first opens the database it copies it to the backups folder as <code>certminder-before-update-...</code>: check that file is there.</li>
+<li>After moving it to a new computer: repeat the installation check and steps 13 to 16, and print the labels again if the address changed (Connect phones says so).</li>
+<li>When your calibration procedure changes: update Settings, then repeat steps 1, 4, 12 and 12a.</li>
+<li>At least once a year as part of your review of quality system software.</li>
+</ul>
+</div>
+
+</main>
+</body>
+</html>

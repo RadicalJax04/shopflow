@@ -1,0 +1,103 @@
+CertMinder terms of use
+For CertMinder 1.0.3 and later versions that come with these terms. 17 Dec 2026.
+
+
+1. Who these terms are between
+
+CertMinder is software made by Shopflow ("we", "us").
+To reach Shopflow, call or text (260) 620-6431.
+"You" means the business that installs and uses CertMinder, and the people it lets use it.
+
+By installing or using CertMinder you agree to these terms. If you do not agree, do not
+install or use it.
+
+
+2. Free to use
+
+You may install CertMinder and use it free of charge to run your own business's
+calibration and equipment records, on as many of your own computers as you need.
+The licence that comes with it (LICENSE.txt) says what you may and may not do with the
+software itself.
+
+
+3. Your data stays with you
+
+CertMinder runs on your own computer, on your own network. Your records (the database, the
+certificate files, the backups and the records folder of spreadsheets) are kept on your
+computers.
+
+CertMinder does not send your records to Shopflow, and Shopflow does not receive them.
+It does not need an internet connection to work.
+
+You are responsible for your records: where they are kept, who can reach the computer,
+and keeping backups somewhere other than that computer. If you send us any of your data
+yourself, for example to ask for help, we use it only to help you, do not pass it on, and
+delete it when you ask us to. Please do not send us patient information or your customers'
+confidential drawings.
+
+
+4. Your quality system and validation are yours
+
+CertMinder is a tool. It does not make your business meet ISO 13485, 21 CFR 820 or any
+other standard or regulation, and Shopflow does not say that it does.
+
+You are responsible for deciding whether CertMinder is suitable for your intended use,
+and for validating it for that use under your own quality system before you rely on it.
+For a medical device quality system this includes the validation of computer software
+used in the quality management system that ISO 13485 clause 4.1.6 describes, and, if it
+applies to your business, the requirements of 21 CFR 820. The validation pack that comes
+with CertMinder (docs/validation-pack.html) is a starting point for that work. It does
+not do the validation for you.
+
+You are responsible for the decisions recorded in CertMinder, such as certificate reviews,
+look-back decisions, extensions and interval changes, and for checking that the computer's
+clock, the settings and the information entered are right.
+
+
+5. No warranty
+
+CertMinder is provided "as is" and "as available", without any warranty of any kind,
+express or implied. This includes, without limit, any warranty that it is fit for a
+particular purpose, that it is free of errors, that it will run without interruption,
+or that it will keep your data safe from loss.
+
+As far as the law allows, Shopflow is not responsible for lost profit, lost or damaged
+records, scrapped or recalled parts, audit findings, downtime, or any other indirect loss
+that comes from using CertMinder or not being able to use it. Because CertMinder is free,
+the most Shopflow can owe you in total for anything to do with it is 100 US dollars.
+Nothing in these terms takes away a right that the law does not allow to be taken away.
+
+
+6. Not for resale or redistribution
+
+You may not sell CertMinder, rent it, or give or pass copies of it to other businesses,
+and you may not offer it to others as a service. Other businesses can download it from
+Shopflow themselves. The licence (LICENSE.txt) has the details.
+
+
+7. Updates and changes to these terms
+
+Shopflow may publish new versions of CertMinder and may change these terms. A new
+version of the terms applies to versions of CertMinder released with it. The version you
+already have stays under the terms that came with it.
+Installing an update is your choice. Repeat the checks your validation calls for after
+any update.
+
+
+8. Ending
+
+You may stop using CertMinder at any time. Uninstalling it keeps your data folder and
+records folder, which stay yours.
+Your right to use CertMinder ends only if you break section 6 and do not put it right
+within 30 days of being told.
+
+
+9. The law that applies
+
+These terms are governed by the law of the State of Indiana, USA.
+Disputes go to the state or federal courts in Indiana.
+
+
+10. Contact
+
+Questions about these terms: call or text Shopflow at (260) 620-6431.
